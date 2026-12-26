@@ -1,7 +1,7 @@
 [versions]
 # Build tooling
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.16"
 hilt = "2.61"
 gms = "4.6.0"
@@ -34,7 +34,7 @@ retrofit = "3.0.0"
 
 # Kotlin ecosystem
 kotlinxCoroutines = "1.11.0"
-kotlinxSerialization = "1.8.1"
+kotlinxSerialization = "1.13.0"
 
 # Tooling / debug
 chucker = "4.4.0"
@@ -98,6 +98,7 @@ androidx-room-compiler = { group = "androidx.room", name = "room-compiler", vers
 # --- Hilt ---
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 androidx-hilt-lifecycle-viewmodel-compose = { module = "androidx.hilt:hilt-lifecycle-viewmodel-compose", version.ref = "androidxHilt" }
 
 # --- Firebase / Google ---
