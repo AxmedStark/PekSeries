@@ -13,12 +13,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
-import az.pekstudios.pekseries.core.domain.PekResult
-import az.pekstudios.pekseries.core.testing.repository.FakeNetworkMonitor
 import az.pekstudios.pekseries.core.testing.repository.FakeShowRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeSubscriptionRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeUserProfileRepository
 import az.pekstudios.pekseries.core.testing.repository.TestData
+import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.testing.FakeNetworkMonitor
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

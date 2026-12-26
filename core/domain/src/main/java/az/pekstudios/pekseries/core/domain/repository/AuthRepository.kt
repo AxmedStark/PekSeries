@@ -1,7 +1,7 @@
 package az.pekstudios.pekseries.core.domain.repository
 
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import kotlinx.coroutines.flow.Flow
 
 interface AuthRepository {

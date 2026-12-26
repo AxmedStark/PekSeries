@@ -1,12 +1,12 @@
 package az.pekstudios.pekseries.core.testing.repository
 
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import kotlinx.coroutines.flow.MutableSharedFlow
 
 class FakeSubscriptionRepository : SubscriptionRepository {

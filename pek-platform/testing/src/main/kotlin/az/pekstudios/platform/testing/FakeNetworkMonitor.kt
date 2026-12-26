@@ -1,6 +1,6 @@
-package az.pekstudios.pekseries.core.testing.repository
+package az.pekstudios.platform.testing
 
-import az.pekstudios.pekseries.core.domain.repository.NetworkMonitor
+import az.pekstudios.platform.common.NetworkMonitor
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class FakeNetworkMonitor : NetworkMonitor {

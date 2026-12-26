@@ -1,12 +1,12 @@
 package az.pekstudios.pekseries.core.data.repository
 
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.testing.repository.FakeAuthRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeShowRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeSubscriptionRepository
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher

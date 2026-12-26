@@ -6,9 +6,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
-import az.pekstudios.pekseries.core.domain.DataError
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.testing.repository.TestData
+import az.pekstudios.platform.common.DataError
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test

@@ -1,6 +1,6 @@
 package az.pekstudios.pekseries.core.data.di
 
-import az.pekstudios.pekseries.core.domain.di.ApplicationScope
+import az.pekstudios.platform.common.ApplicationScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.messaging.FirebaseMessaging

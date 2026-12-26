@@ -1,11 +1,11 @@
 package az.pekstudios.pekseries.core.data.repository
 
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.domain.repository.TopicSynchronizer
 import az.pekstudios.pekseries.core.model.TvMazeId
+import az.pekstudios.platform.common.PekResult
 import com.google.firebase.messaging.FirebaseMessaging
 import timber.log.Timber
 import javax.inject.Inject

@@ -1,6 +1,6 @@
 package az.pekstudios.pekseries.core.domain.repository
 
-import az.pekstudios.pekseries.core.domain.PekResult
+import az.pekstudios.platform.common.PekResult
 
 /**
  * Keeps FCM topic subscriptions in step with the user's Firestore watchlist.

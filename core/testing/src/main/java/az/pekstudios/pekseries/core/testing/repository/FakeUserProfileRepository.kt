@@ -1,8 +1,8 @@
 package az.pekstudios.pekseries.core.testing.repository
 
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.UserProfileRepository
 import az.pekstudios.pekseries.core.model.UserProfile
+import az.pekstudios.platform.common.PekResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 

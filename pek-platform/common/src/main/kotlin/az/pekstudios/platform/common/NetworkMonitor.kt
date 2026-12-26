@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.domain.repository
+package az.pekstudios.platform.common
 
 import kotlinx.coroutines.flow.Flow
 

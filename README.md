@@ -269,9 +269,9 @@ No key is stored: Google accepts only approved runs of this repo's `main`.
 
 ## Testing
 
-Unit tests cover the domain, data, UI and feature modules. Shared fakes and the
-`MainDispatcherRule` live in `:core:testing`, so a module under test only needs
-`testImplementation(projects.core.testing)`.
+Unit tests cover the domain, data, UI and feature modules. The shared fakes live
+in `:core:testing`, which also brings the test tools of `:platform:testing`, so a
+module under test only needs `testImplementation(projects.core.testing)`.
 
 ```bash
 ./gradlew test

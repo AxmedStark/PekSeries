@@ -1,10 +1,10 @@
 package az.pekstudios.pekseries.core.data.repository
 
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.testing.repository.FakeAuthRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeSubscriptionRepository
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import com.google.android.gms.tasks.TaskCompletionSource
 import com.google.common.truth.Truth.assertThat
 import com.google.firebase.messaging.FirebaseMessaging

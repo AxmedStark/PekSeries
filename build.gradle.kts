@@ -49,10 +49,10 @@ spotless {
 }
 
 // One coverage report for the whole app. Every module measures its own tests,
-// see Coverage.kt in pek-platform/build-logic. The two left out have no unit tests.
+// see Coverage.kt in pek-platform/build-logic. The ones left out have no unit tests.
 dependencies {
     subprojects
-        .filter { it.buildFile.exists() && it.path !in setOf(":benchmark", ":core:testing") }
+        .filter { it.buildFile.exists() && it.path !in setOf(":benchmark", ":core:testing", ":platform:testing") }
         .forEach { kover(it) }
 }
 

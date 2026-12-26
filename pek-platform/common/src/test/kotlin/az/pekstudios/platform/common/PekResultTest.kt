@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.domain
+package az.pekstudios.platform.common
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test

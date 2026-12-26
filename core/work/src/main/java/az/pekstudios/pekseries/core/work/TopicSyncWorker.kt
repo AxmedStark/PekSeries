@@ -3,8 +3,8 @@ package az.pekstudios.pekseries.core.work
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.TopicSynchronizer
+import az.pekstudios.platform.common.PekResult
 
 internal class TopicSyncWorker(
     context: Context,

@@ -3,13 +3,13 @@ package az.pekstudios.pekseries.feature.auth
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
-import az.pekstudios.pekseries.core.domain.flatMap
-import az.pekstudios.pekseries.core.domain.map
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.domain.repository.UserProfileRepository
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.flatMap
+import az.pekstudios.platform.common.map
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

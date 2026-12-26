@@ -52,6 +52,9 @@ include(":core:testing")
 include(":core:ui")
 include(":core:work")
 
+// Shared with other Pek apps
+apply(from = "pek-platform/modules.settings.gradle.kts")
+
 // Features
 include(":feature:auth")
 include(":feature:detail")

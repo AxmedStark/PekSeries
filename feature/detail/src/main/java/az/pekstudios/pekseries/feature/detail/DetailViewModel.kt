@@ -2,16 +2,7 @@ package az.pekstudios.pekseries.feature.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
-import az.pekstudios.pekseries.core.domain.di.ApplicationScope
-import az.pekstudios.pekseries.core.domain.flatMap
-import az.pekstudios.pekseries.core.domain.getOrDefault
-import az.pekstudios.pekseries.core.domain.getOrNull
-import az.pekstudios.pekseries.core.domain.map
-import az.pekstudios.pekseries.core.domain.onSuccess
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
-import az.pekstudios.pekseries.core.domain.repository.NetworkMonitor
 import az.pekstudios.pekseries.core.domain.repository.ShowRepository
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.model.Episode
@@ -19,6 +10,15 @@ import az.pekstudios.pekseries.core.model.ShowDetails
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
+import az.pekstudios.platform.common.ApplicationScope
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.NetworkMonitor
+import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.flatMap
+import az.pekstudios.platform.common.getOrDefault
+import az.pekstudios.platform.common.getOrNull
+import az.pekstudios.platform.common.map
+import az.pekstudios.platform.common.onSuccess
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
