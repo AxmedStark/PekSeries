@@ -50,7 +50,7 @@ gitignored, so every developer supplies their own.
 ## Build variants
 
 Two flavors (`dev`, `prod`) times two main build types gives four variants.
-The `dev` ones are called "PekSeries DEV" and have a DEV badge on the icon.
+The `dev` ones have a DEV badge on the icon.
 
 | Variant | Notes |
 |---|---|
@@ -171,7 +171,7 @@ Tester, with the tag and the changes of this version. For the next build of the
 same version add a number: `qa-1.11.79-2`. A `qa-` tag never reaches Google Play.
 
 Both builds have the same application id, so the second one replaces the first on
-a phone. The name "PekSeries DEV" and the badge on the icon show which one it is.
+a phone. The DEV badge on the icon shows which one it is.
 
 Set up once:
 
