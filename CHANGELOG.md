@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.73] - 2026-12-27
+### Changed
+- **New Name of the Repository:** The repository is now called `PekSeries` instead of `PekSeries-Android-App`. Old links lead to the new address. The app itself does not change.
+
 ## [1.11.72] - 2026-12-27
 ### Changed
 - **Own Repository for the Shared Code:** `pek-platform` is now a repository of its own, and this one links to a commit of it. After cloning, and after pulling a new link, run `git submodule update --init`. Library updates now come from there. The app itself does not change.
