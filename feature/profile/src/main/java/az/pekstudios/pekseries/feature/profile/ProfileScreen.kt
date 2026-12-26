@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,12 @@ import az.pekstudios.platform.ui.component.toUserMessage
 import az.pekstudios.platform.ui.theme.PekTheme
 
 @Composable
-fun ProfileScreen(onLogout: () -> Unit, onDeleteAccount: () -> Unit, viewModel: ProfileViewModel = hiltViewModel()) {
+fun ProfileScreen(
+    onLogout: () -> Unit,
+    onDeleteAccount: () -> Unit,
+    onPrivacyPolicy: () -> Unit,
+    viewModel: ProfileViewModel = hiltViewModel(),
+) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val profile by viewModel.profile.collectAsStateWithLifecycle()
@@ -92,6 +98,7 @@ fun ProfileScreen(onLogout: () -> Unit, onDeleteAccount: () -> Unit, viewModel: 
         onEditName = viewModel::startEditingProfile,
         onLogout = onLogout,
         onDeleteAccount = onDeleteAccount,
+        onPrivacyPolicy = onPrivacyPolicy,
         snackbarHostState = snackbarHostState,
     )
 }
@@ -106,6 +113,7 @@ internal fun ProfileContent(
     onEditName: () -> Unit,
     onLogout: () -> Unit,
     onDeleteAccount: () -> Unit,
+    onPrivacyPolicy: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
@@ -114,6 +122,7 @@ internal fun ProfileContent(
             AccountButtons(
                 onLogout = onLogout,
                 onDeleteAccount = onDeleteAccount,
+                onPrivacyPolicy = onPrivacyPolicy,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp, bottom = 4.dp),
             )
         },
@@ -161,7 +170,12 @@ private fun TitleRow(appVersion: String) {
 }
 
 @Composable
-private fun AccountButtons(onLogout: () -> Unit, onDeleteAccount: () -> Unit, modifier: Modifier = Modifier) {
+private fun AccountButtons(
+    onLogout: () -> Unit,
+    onDeleteAccount: () -> Unit,
+    onPrivacyPolicy: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         PekOutlinedButton(
             text = stringResource(R.string.profile_log_out),
@@ -169,11 +183,20 @@ private fun AccountButtons(onLogout: () -> Unit, onDeleteAccount: () -> Unit, mo
             modifier = Modifier.fillMaxWidth(),
             icon = Icons.AutoMirrored.Filled.ExitToApp,
         )
-        TextButton(
-            onClick = onDeleteAccount,
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        ) {
-            Text(stringResource(R.string.profile_delete_account))
+        // With a large font they don't fit next to each other.
+        FlowRow(horizontalArrangement = Arrangement.Center) {
+            TextButton(
+                onClick = onPrivacyPolicy,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
+            ) {
+                Text(stringResource(R.string.profile_privacy_policy))
+            }
+            TextButton(
+                onClick = onDeleteAccount,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) {
+                Text(stringResource(R.string.profile_delete_account))
+            }
         }
     }
 }
@@ -190,5 +213,6 @@ internal fun ProfileContentPreview() = PekTheme {
         onEditName = {},
         onLogout = {},
         onDeleteAccount = {},
+        onPrivacyPolicy = {},
     )
 }

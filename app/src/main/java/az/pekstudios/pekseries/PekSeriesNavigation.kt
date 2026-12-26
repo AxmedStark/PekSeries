@@ -31,12 +31,14 @@ internal fun NavGraphBuilder.pekSeriesScreens(
     onScreenOpened: (AppScreen) -> Unit,
     onLogout: () -> Unit,
     onDeleteAccount: () -> Unit,
+    onPrivacyPolicy: () -> Unit,
 ) {
     composable<MainRoute> {
         PekSeriesMainContent(
             onScreenOpened = onScreenOpened,
             onLogout = onLogout,
             onDeleteAccount = onDeleteAccount,
+            onPrivacyPolicy = onPrivacyPolicy,
             onNavigateToDetail = navController::openShow,
             onNavigateToNotifications = { navController.navigate(NotificationsRoute) },
         )
