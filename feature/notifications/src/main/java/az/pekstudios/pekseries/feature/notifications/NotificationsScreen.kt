@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.pekstudios.pekseries.core.database.NotificationEntity
+import az.pekstudios.pekseries.core.model.ShowId
+import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.ui.component.IconTile
 import az.pekstudios.pekseries.core.ui.component.NotificationBlock
 import az.pekstudios.pekseries.core.ui.component.NotificationBlockCard
@@ -42,13 +44,18 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun NotificationsScreen(onBack: () -> Unit, viewModel: NotificationsViewModel = hiltViewModel()) {
+fun NotificationsScreen(
+    onBack: () -> Unit,
+    onShowClick: (ShowId) -> Unit,
+    viewModel: NotificationsViewModel = hiltViewModel(),
+) {
     val notifications by viewModel.notifications.collectAsStateWithLifecycle()
 
     NotificationsContent(
         notifications = notifications,
         block = rememberNotificationBlock(),
         onBack = onBack,
+        onShowClick = onShowClick,
         onClear = viewModel::clearNotifications,
     )
 }
@@ -60,6 +67,7 @@ internal fun NotificationsContent(
     notifications: List<NotificationEntity>?,
     block: NotificationBlock?,
     onBack: () -> Unit,
+    onShowClick: (ShowId) -> Unit,
     onClear: () -> Unit,
 ) {
     Scaffold(
@@ -97,18 +105,18 @@ internal fun NotificationsContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             block?.let { item { NotificationBlockCard(it) } }
-            items(notifications.orEmpty()) { NotificationItem(it) }
+            items(notifications.orEmpty()) { NotificationItem(it, onShowClick) }
         }
     }
 }
 
 @Composable
-private fun NotificationItem(notification: NotificationEntity) {
+private fun NotificationItem(notification: NotificationEntity, onShowClick: (ShowId) -> Unit) {
     val date = remember(notification.timestamp) {
         SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault()).format(Date(notification.timestamp))
     }
 
-    PekCard {
+    PekCard(onClick = notification.showId?.let { showId -> { onShowClick(TvMazeId(showId)) } }) {
         IconTile(Icons.Default.Notifications)
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -142,6 +150,7 @@ internal fun NotificationsContentPreview() = PekSeriesTheme {
         ),
         block = null,
         onBack = {},
+        onShowClick = {},
         onClear = {},
     )
 }

@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -14,7 +15,10 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import az.pekstudios.pekseries.core.database.NotificationDao
 import az.pekstudios.pekseries.core.database.NotificationEntity
+import az.pekstudios.pekseries.core.model.ShowId
+import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.testing.repository.FakeAuthRepository
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
@@ -37,6 +41,7 @@ class NotificationsScreenTest {
     private val dao = FakeNotificationDao()
     private val notification =
         NotificationEntity(accountId = ANNA, title = "Severance", body = "S2 E8 is out", showId = "1")
+    private val opened = mutableListOf<ShowId>()
 
     @Test
     fun `the list is not called empty before it was read`() {
@@ -85,12 +90,33 @@ class NotificationsScreenTest {
         compose.onNodeWithText("Severance").assertIsDisplayed()
     }
 
+    /** Like a tap on the notification itself. */
+    @Test
+    fun `a tap on a notification opens its show`() {
+        dao.saved.tryEmit(listOf(notification, notification.copy(title = "Silo", showId = "2")))
+        show()
+
+        compose.onNodeWithText("Silo").performClick()
+
+        assertThat(opened).containsExactly(TvMazeId("2"))
+    }
+
+    @Test
+    fun `a notification that is not about a show cannot be tapped`() {
+        dao.saved.tryEmit(listOf(notification.copy(showId = null)))
+        show()
+
+        compose.onNodeWithText("Severance").assertHasNoClickAction()
+    }
+
     @Test
     fun `every button has a name for screen readers`() {
         dao.saved.tryEmit(listOf(notification))
         show()
 
-        val nameless = hasClickAction() and SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription)
+        val nameless = hasClickAction() and
+            SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription) and
+            SemanticsMatcher.keyNotDefined(SemanticsProperties.Text)
         compose.onAllNodes(nameless).assertCountEquals(0)
     }
 
@@ -108,7 +134,7 @@ class NotificationsScreenTest {
 
     private fun show() {
         val viewModel = NotificationsViewModel(auth, dao)
-        compose.setContent { NotificationsScreen(onBack = {}, viewModel = viewModel) }
+        compose.setContent { NotificationsScreen(onBack = {}, onShowClick = opened::add, viewModel = viewModel) }
     }
 
     private class FakeNotificationDao : NotificationDao {

@@ -42,6 +42,7 @@ internal fun NavGraphBuilder.pekSeriesScreens(
     composable<NotificationsRoute> {
         NotificationsScreen(
             onBack = { navController.popBackStack() },
+            onShowClick = navController::openShow,
         )
     }
 
