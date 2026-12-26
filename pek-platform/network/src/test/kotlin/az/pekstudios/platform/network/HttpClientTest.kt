@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.network
+package az.pekstudios.platform.network
 
 import com.google.common.truth.Truth.assertThat
 import mockwebserver3.MockResponse
@@ -48,9 +48,9 @@ class HttpClientTest {
     @Test
     fun `a busy server is asked again`() {
         server.enqueue(MockResponse.Builder().code(503).build())
-        respond("shows", "no-store")
+        respond("answer", "no-store")
 
-        assertThat(get(newClient())).isEqualTo("shows")
+        assertThat(get(newClient())).isEqualTo("answer")
     }
 
     @Test

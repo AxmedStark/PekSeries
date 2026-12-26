@@ -27,14 +27,8 @@ android {
 }
 
 dependencies {
-    implementation(libs.retrofit)
+    implementation(projects.platform.network)
     implementation(libs.retrofit.converter.gson)
-    implementation(libs.okhttp.logging.interceptor)
-
-    // Chucker is referenced unconditionally from NetworkModule, so the release
-    // variant needs the no-op artifact that keeps the same API surface.
-    debugImplementation(libs.chucker.debug)
-    releaseImplementation(libs.chucker.release)
 
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.truth)

@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.network
+package az.pekstudios.platform.network
 
 import okhttp3.Interceptor
 import okhttp3.Response
@@ -7,13 +7,15 @@ import okhttp3.Response
  * Asks a busy server again, up to two more times.
  *
  * Only for answers that say "try later". A lost connection is not retried, so
- * that being offline shows up at once. Every call in this app is a GET, which is
- * safe to repeat.
+ * that being offline shows up at once. And only for a GET: repeating a call that
+ * sends something could do it twice.
  */
 internal class RetryInterceptor(private val sleep: (Long) -> Unit = Thread::sleep) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
         var response = chain.proceed(chain.request())
+        if (chain.request().method != "GET") return response
+
         for (defaultWait in WAITS_MS) {
             val wait = response.waitBeforeRetry(defaultWait) ?: break
             response.close()

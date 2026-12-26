@@ -1,10 +1,11 @@
-package az.pekstudios.pekseries.core.network
+package az.pekstudios.platform.network
 
 import com.google.common.truth.Truth.assertThat
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -68,11 +69,24 @@ class RetryInterceptorTest {
         assertThat(waits).isEmpty()
     }
 
+    /** The server may have saved it before it said "busy", so a second try could save it twice. */
+    @Test
+    fun `sending something is never repeated`() {
+        respond(503)
+        respond(200)
+
+        assertThat(call(Request.Builder().post("a comment".toRequestBody()))).isEqualTo(503)
+        assertThat(server.requestCount).isEqualTo(1)
+    }
+
     private fun respond(code: Int, retryAfter: String? = null) {
         val response = MockResponse.Builder().code(code)
         retryAfter?.let { response.addHeader("Retry-After", it) }
         server.enqueue(response.build())
     }
 
-    private fun get(): Int = client.newCall(Request.Builder().url(server.url("/")).build()).execute().use { it.code }
+    private fun get(): Int = call(Request.Builder())
+
+    private fun call(request: Request.Builder): Int =
+        client.newCall(request.url(server.url("/")).build()).execute().use { it.code }
 }

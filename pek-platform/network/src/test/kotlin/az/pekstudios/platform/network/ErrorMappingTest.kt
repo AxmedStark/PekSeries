@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.data
+package az.pekstudios.platform.network
 
 import android.util.Log
 import az.pekstudios.platform.common.DataError
@@ -32,7 +32,6 @@ class ErrorMappingTest {
         assertThat(httpError(503).toDataError()).isEqualTo(DataError.Server)
     }
 
-    /** TVMaze rate-limits aggressively; this is the case worth naming. */
     @Test
     fun `429 maps to RateLimited rather than a generic failure`() {
         assertThat(httpError(429).toDataError()).isEqualTo(DataError.RateLimited)
@@ -70,8 +69,7 @@ class ErrorMappingTest {
 
     /**
      * Swallowing CancellationException breaks structured concurrency: a screen
-     * that goes away would leave its coroutines running. The old repository
-     * caught bare Exception and had exactly this bug.
+     * that goes away would leave its coroutines running.
      */
     @Test(expected = CancellationException::class)
     fun `runCatchingData rethrows cancellation instead of converting it`() = runTest {

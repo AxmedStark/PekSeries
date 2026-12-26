@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.network
+package az.pekstudios.platform.network
 
 /** Values of the `Cache-Control` request header, for calls that choose where the answer comes from. */
 object CacheRule {

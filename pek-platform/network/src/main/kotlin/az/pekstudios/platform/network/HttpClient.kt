@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.network
+package az.pekstudios.platform.network
 
 import okhttp3.Cache
 import okhttp3.OkHttpClient
@@ -9,8 +9,8 @@ private const val CACHE_BYTES = 20L * 1024 * 1024
 private const val CALL_TIMEOUT_SECONDS = 20L
 
 /**
- * The client for both APIs. The servers decide how long an answer is reused:
- * they send `Cache-Control` with everything the app asks for.
+ * One client for every API of an app. The servers decide how long an answer is
+ * reused: they say it in `Cache-Control`.
  */
 internal fun httpClientBuilder(cacheDir: File): OkHttpClient.Builder = OkHttpClient.Builder()
     .cache(Cache(File(cacheDir, "http"), CACHE_BYTES))

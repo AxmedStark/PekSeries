@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.data.repository
+package az.pekstudios.platform.network
 
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
