@@ -6,7 +6,7 @@
 set -euo pipefail
 
 PROJECT="${1:?Usage: setup-firebase-deploy.sh <project-id>}"
-REPOSITORY_ID=1144402085 # AxmedStark/PekSeries-Android-App, stays the same after a rename
+REPOSITORY_ID=1144402085 # AxmedStark/PekSeries, stays the same after a rename
 POOL=github
 PROVIDER=pekseries
 ACCOUNT="functions-deploy@$PROJECT.iam.gserviceaccount.com"
