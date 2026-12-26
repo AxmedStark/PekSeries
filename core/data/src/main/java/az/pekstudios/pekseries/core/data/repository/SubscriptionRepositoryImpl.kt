@@ -1,10 +1,8 @@
 package az.pekstudios.pekseries.core.data.repository
 
-import az.pekstudios.pekseries.core.data.NotSignedInException
 import az.pekstudios.pekseries.core.data.mapper.airsAt
 import az.pekstudios.pekseries.core.data.mapper.toShow
 import az.pekstudios.pekseries.core.data.mapper.toUpcomingShow
-import az.pekstudios.pekseries.core.data.runCatchingData
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.model.Show
@@ -13,6 +11,8 @@ import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.network.remote.TvMazeApi
 import az.pekstudios.platform.common.DataError
 import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.network.NotSignedInException
+import az.pekstudios.platform.network.runCatchingData
 import com.google.android.gms.tasks.Task
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot

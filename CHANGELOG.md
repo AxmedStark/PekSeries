@@ -5,6 +5,11 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.69] - 2026-12-26
+### Changed
+- **Shared Internet Code:** The HTTP client with its cache and retry, the online check and the translation of errors move to `pek-platform`, as the module `:platform:network`. The app itself does not change.
+- **Careful Retry:** The shared client asks a busy server again only when it loads something. A call that sends something is never repeated, because that could do it twice. PekSeries only loads, so nothing changes for it.
+
 ## [1.11.68] - 2026-12-26
 ### Changed
 - **Shared Results and Test Tools:** The types for results and errors, the online check and the common test tools move to `pek-platform`, as the modules `:platform:common` and `:platform:testing`. The app itself does not change.

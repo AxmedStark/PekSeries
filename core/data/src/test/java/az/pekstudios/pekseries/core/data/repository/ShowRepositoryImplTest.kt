@@ -3,7 +3,6 @@ package az.pekstudios.pekseries.core.data.repository
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
-import az.pekstudios.pekseries.core.network.CacheRule
 import az.pekstudios.pekseries.core.network.remote.SearchResponseItem
 import az.pekstudios.pekseries.core.network.remote.TmdbApi
 import az.pekstudios.pekseries.core.network.remote.TmdbFindResponse
@@ -19,6 +18,7 @@ import az.pekstudios.pekseries.core.testing.repository.TestData
 import az.pekstudios.platform.common.DataError
 import az.pekstudios.platform.common.PekResult
 import az.pekstudios.platform.common.getOrNull
+import az.pekstudios.platform.network.CacheRule
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.mockk

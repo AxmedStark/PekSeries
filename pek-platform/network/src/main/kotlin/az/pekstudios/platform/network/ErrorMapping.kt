@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.data
+package az.pekstudios.platform.network
 
 import az.pekstudios.platform.common.DataError
 import az.pekstudios.platform.common.PekResult
@@ -72,7 +72,6 @@ fun Throwable.toDataError(): DataError = when (this) {
  *
  * CancellationException is deliberately rethrown: swallowing it breaks
  * structured concurrency, so a cancelled screen would keep its coroutines alive.
- * The old repository caught `Exception` everywhere and had exactly this bug.
  */
 suspend inline fun <T> runCatchingData(tag: String, crossinline block: suspend () -> T): PekResult<T> = try {
     PekResult.Success(block())

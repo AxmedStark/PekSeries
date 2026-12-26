@@ -1,11 +1,11 @@
 package az.pekstudios.pekseries.core.data.repository
 
-import az.pekstudios.pekseries.core.data.runCatchingData
 import az.pekstudios.pekseries.core.database.NotificationDao
 import az.pekstudios.pekseries.core.datastore.UserPreferencesDataSource
 import az.pekstudios.pekseries.core.domain.repository.UserProfileRepository
 import az.pekstudios.pekseries.core.model.UserProfile
 import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.network.runCatchingData
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.userProfileChangeRequest
 import kotlinx.coroutines.channels.awaitClose

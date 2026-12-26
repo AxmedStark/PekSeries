@@ -67,13 +67,14 @@ graph TD
 | `:core:model` | Plain data classes. No Android, no framework: a plain Kotlin module, like `:core:domain` and `:core:testing`. |
 | `:core:domain` | Repository **interfaces**, use cases, validation. The contract layer. |
 | `:core:data` | Implementations of those interfaces. The only module that knows about Retrofit and Firestore together. |
-| `:core:network` | Retrofit service definitions, wire DTOs and the HTTP client: cache, time limit, retry. Nothing else. |
+| `:core:network` | Retrofit service definitions and wire DTOs. Nothing else. |
 | `:core:database` | Room database, entities, DAOs. |
 | `:core:datastore` | Typed user preferences over DataStore. |
 | `:core:ui` | The one theme (always dark: colors, text styles, window, system bars) plus shared Composables: `ShowCard`, `Poster`, `UserPhoto`, `PekButton`, `PekOutlinedButton`, `PekLoadingView`, `PekErrorView`, `PekEmptyView`. Each has a preview, and picture tests notice when one looks different. |
 | `:core:work` | FCM service, the background sync of its topics and the deep-link contract. |
 | `:core:testing` | Fakes and test data, shared by every test. |
 | `:platform:common` | `PekResult`, `DataError` and the online check: what every layer of every Pek app needs. Plain Kotlin, in `pek-platform/common`. |
+| `:platform:network` | The HTTP client (cache, time limit, retry), the translation of exceptions into `DataError`, and the online check, in `pek-platform/network`. |
 | `:platform:testing` | The test libraries, `MainDispatcherRule` and `FakeNetworkMonitor`, in `pek-platform/testing`. |
 | `:benchmark` | Measures the installed app from the outside and records its baseline profile. Ships nothing. |
 | `:feature:*` | One screen each: Composable + ViewModel. Depends on `:core:domain`, never on `:core:data`. |
@@ -307,7 +308,8 @@ stubbing DSL in every test.
 |---|---|
 | `:platform:common` | `PekResult` algebra |
 | `:core:domain` | Validation rules, watch-stats use case |
-| `:core:data` | Exception → `DataError` mapping, DTO → domain mappers |
+| `:platform:network` | Exception → `DataError` mapping, cache and retry of the HTTP client, online check |
+| `:core:data` | Repositories, DTO → domain mappers |
 | `:core:database` | DAO behaviour and Flow emissions (Robolectric) |
 | `:core:ui` | Theme colors, error texts, and the look of every shared Composable except the spinner (Roborazzi pictures) |
 | `:core:datastore` | Preference round-trips and clearing semantics |
