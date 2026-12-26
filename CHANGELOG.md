@@ -5,6 +5,11 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.78] - 2026-12-27
+### Fixed
+- **Whole Sign on the App Icon:** The icon was zoomed in so far that the sign said "PekSerie". Now the whole sign fits in every icon shape.
+- **One-Color Icon:** With themed icons turned on, the phone showed only a filled circle. Now it shows the duck with its sign.
+
 ## [1.11.77] - 2026-12-27
 ### Added
 - **Credits:** Profile says where the data about shows comes from: TMDB, with its logo and notice, and TVmaze, with a link.
