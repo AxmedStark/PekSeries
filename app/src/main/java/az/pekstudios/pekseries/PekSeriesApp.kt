@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,6 +38,7 @@ fun PekSeriesApp(pendingShowId: StateFlow<ShowId?>, onShowIdHandled: () -> Unit,
     val deleteAccountViewModel: DeleteAccountViewModel = hiltViewModel()
     val isLoggedIn by loginViewModel.isUserLoggedIn.collectAsStateWithLifecycle()
     val showId by pendingShowId.collectAsStateWithLifecycle()
+    val uriHandler = LocalUriHandler.current
 
     if (isLoggedIn) {
         val navController = rememberNavController()
@@ -56,11 +58,12 @@ fun PekSeriesApp(pendingShowId: StateFlow<ShowId?>, onShowIdHandled: () -> Unit,
                 onScreenOpened = onScreenOpened,
                 onLogout = loginViewModel::logout,
                 onDeleteAccount = deleteAccountViewModel::open,
+                onPrivacyPolicy = uriHandler::openPrivacyPolicy,
             )
         }
     } else {
         OpenedScreen(AppScreen.SignIn, onScreenOpened)
-        LoginScreen(loginViewModel = loginViewModel)
+        LoginScreen(onPrivacyPolicy = uriHandler::openPrivacyPolicy, loginViewModel = loginViewModel)
     }
 
     DeleteAccountDialog(deleteAccountViewModel)
@@ -77,6 +80,7 @@ fun PekSeriesMainContent(
     onScreenOpened: (AppScreen) -> Unit,
     onLogout: () -> Unit,
     onDeleteAccount: () -> Unit,
+    onPrivacyPolicy: () -> Unit,
     onNavigateToDetail: (ShowId) -> Unit,
     onNavigateToNotifications: () -> Unit,
 ) {
@@ -88,31 +92,7 @@ fun PekSeriesMainContent(
     }
 
     Scaffold(
-        bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.background) {
-                val items = listOf(
-                    R.string.tab_home to Icons.Filled.Home,
-                    R.string.tab_search to Icons.Filled.Search,
-                    R.string.tab_watchlist to Icons.Filled.CalendarMonth,
-                    R.string.tab_profile to Icons.Filled.Person,
-                )
-                items.forEachIndexed { index, item ->
-                    NavigationBarItem(
-                        icon = { Icon(item.second, contentDescription = stringResource(item.first)) },
-                        label = { Text(stringResource(item.first)) },
-                        selected = selectedScreen == index,
-                        onClick = { selectedScreen = index },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            indicatorColor = MaterialTheme.colorScheme.background,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                    )
-                }
-            }
-        },
+        bottomBar = { BottomBar(selected = selectedScreen, onSelect = { selectedScreen = it }) },
     ) { padding ->
         Box(
             modifier = Modifier
@@ -138,8 +118,39 @@ fun PekSeriesMainContent(
                     onNavigateToDetail = onNavigateToDetail,
                 )
 
-                3 -> ProfileScreen(onLogout = onLogout, onDeleteAccount = onDeleteAccount)
+                3 -> ProfileScreen(
+                    onLogout = onLogout,
+                    onDeleteAccount = onDeleteAccount,
+                    onPrivacyPolicy = onPrivacyPolicy,
+                )
             }
+        }
+    }
+}
+
+@Composable
+private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.background) {
+        val items = listOf(
+            R.string.tab_home to Icons.Filled.Home,
+            R.string.tab_search to Icons.Filled.Search,
+            R.string.tab_watchlist to Icons.Filled.CalendarMonth,
+            R.string.tab_profile to Icons.Filled.Person,
+        )
+        items.forEachIndexed { index, item ->
+            NavigationBarItem(
+                icon = { Icon(item.second, contentDescription = stringResource(item.first)) },
+                label = { Text(stringResource(item.first)) },
+                selected = selected == index,
+                onClick = { onSelect(index) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    indicatorColor = MaterialTheme.colorScheme.background,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+            )
         }
     }
 }

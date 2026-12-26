@@ -51,6 +51,15 @@ class ProfileContentTest {
         assertThat(taps).containsExactly("log out", "delete account").inOrder()
     }
 
+    @Test
+    fun `the privacy policy can be opened`() {
+        show(UserProfile())
+
+        compose.onNodeWithText("Privacy policy").performClick()
+
+        assertThat(taps).containsExactly("privacy policy")
+    }
+
     /**
      * The name of a Google account can be longer than what the field takes.
      * Without the dialog around it, because Robolectric never stops laying out a text field in a dialog.
@@ -76,6 +85,7 @@ class ProfileContentTest {
             onEditName = {},
             onLogout = { taps += "log out" },
             onDeleteAccount = { taps += "delete account" },
+            onPrivacyPolicy = { taps += "privacy policy" },
         )
     }
 

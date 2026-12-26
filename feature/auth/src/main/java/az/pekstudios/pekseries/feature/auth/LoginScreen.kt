@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -30,15 +31,19 @@ import az.pekstudios.platform.ui.component.toUserMessage
 import az.pekstudios.platform.ui.theme.PekTheme
 
 @Composable
-fun LoginScreen(loginViewModel: LoginViewModel = hiltViewModel()) {
+fun LoginScreen(onPrivacyPolicy: () -> Unit, loginViewModel: LoginViewModel = hiltViewModel()) {
     val uiState by loginViewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
-    LoginContent(uiState, onSignInClick = { loginViewModel.signInWithGoogle(context) })
+    LoginContent(
+        uiState = uiState,
+        onSignInClick = { loginViewModel.signInWithGoogle(context) },
+        onPrivacyPolicy = onPrivacyPolicy,
+    )
 }
 
 @Composable
-internal fun LoginContent(uiState: LoginUiState, onSignInClick: () -> Unit) {
+internal fun LoginContent(uiState: LoginUiState, onSignInClick: () -> Unit, onPrivacyPolicy: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.padding(32.dp),
@@ -64,6 +69,13 @@ internal fun LoginContent(uiState: LoginUiState, onSignInClick: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 16.dp),
                 )
+            }
+            TextButton(
+                onClick = onPrivacyPolicy,
+                modifier = Modifier.padding(top = 16.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
+            ) {
+                Text(stringResource(R.string.login_privacy_policy))
             }
         }
     }
@@ -94,5 +106,5 @@ private fun GoogleButton(isSubmitting: Boolean, onClick: () -> Unit) {
 @Preview
 @Composable
 internal fun LoginContentPreview() = PekTheme {
-    LoginContent(LoginUiState(error = DataError.Auth.GoogleUnavailable), onSignInClick = {})
+    LoginContent(LoginUiState(error = DataError.Auth.GoogleUnavailable), onSignInClick = {}, onPrivacyPolicy = {})
 }

@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.76] - 2026-12-27
+### Added
+- **Privacy Policy:** The sign-in screen and Profile have a link to the privacy policy. It says which data the app uses, why, and how to delete it.
+
 ## [1.11.75] - 2026-12-27
 ### Changed
 - **Newer Way to Register for Notifications:** Firebase now knows the phone by its installation ID instead of a registration token, which Firebase has marked as outdated. Notifications work as before.
