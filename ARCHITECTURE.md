@@ -247,7 +247,8 @@ that arrives while nobody is signed in is neither kept nor shown.
 
 Subscriptions are mirrored to FCM topics named `show_{tvMazeId}`. Topics are
 per-install, not per-account, so they are left before signing out and synced
-again after every sign-in, on every start of the app and for every new FCM token.
+again after every sign-in, on every start of the app and each time FCM registers
+the phone.
 
 **The sync is background work, not a coroutine.** A phone without its topics gets
 nothing, and nothing on the screen says so. `TopicSyncScheduler` gives the request
