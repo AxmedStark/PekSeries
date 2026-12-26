@@ -5,8 +5,8 @@ import az.pekstudios.platform.common.PekResult
 /**
  * Keeps FCM topic subscriptions in step with the user's Firestore watchlist.
  *
- * FCM binds topic subscriptions to the *registration token*, not to the account.
- * A new token — from a reinstall, cleared app data, or a periodic rotation —
+ * FCM binds topic subscriptions to the *installation ID*, not to the account.
+ * A new ID — from a reinstall, cleared app data, or a long time without use —
  * starts with no subscriptions at all, and FCM does not migrate them. Unless
  * something re-subscribes, pushes stop silently and permanently.
  */

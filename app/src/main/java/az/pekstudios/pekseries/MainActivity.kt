@@ -15,11 +15,9 @@ import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.work.PekDeepLink
 import az.pekstudios.platform.ui.theme.PekTheme
 import az.pekstudios.platform.ui.theme.drawBehindSystemBars
-import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -42,7 +40,6 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) reportNotificationTap(intent)
 
         requestNotificationPermissionIfNeeded()
-        logFcmTokenInDebug()
 
         drawBehindSystemBars()
         val showIds = pendingShowId.asStateFlow()
@@ -87,19 +84,6 @@ class MainActivity : ComponentActivity() {
             ?: getStringExtra(EXTRA_SHOW_ID)?.takeIf { it.isNotBlank() }
 
         return text?.let(PekDeepLink::showId)
-    }
-
-    /** Prints the token so a test push can be sent from the Firebase console. */
-    private fun logFcmTokenInDebug() {
-        if (!BuildConfig.DEBUG) return
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                Timber.tag("FCM_TOKEN").d(task.result)
-            } else {
-                Timber.tag("FCM_TOKEN").w(task.exception, "Could not fetch FCM token")
-            }
-        }
     }
 
     private fun requestNotificationPermissionIfNeeded() {

@@ -142,11 +142,11 @@ class TopicSyncTest {
 
     /** Android may end the process as soon as the service has returned. */
     @Test
-    fun `a new token is not forgotten when the process ends`() {
+    fun `a new installation id is not forgotten when the process ends`() {
         val service = Robolectric.buildService(PekFirebaseMessagingService::class.java).get()
         service.topicSync = scheduler
 
-        service.onNewToken("new")
+        service.onRegistered("new")
 
         assertThat(works).hasSize(1)
         connect()

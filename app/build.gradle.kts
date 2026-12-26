@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
 
     implementation(libs.firebase.crashlytics)
+    // The manifest names the push service, and lint checks its parent class.
     implementation(libs.firebase.messaging)
 
     implementation(libs.kotlinx.coroutines.android)

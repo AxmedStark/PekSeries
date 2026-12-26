@@ -11,8 +11,8 @@ import timber.log.Timber
 import javax.inject.Inject
 
 /**
- * Topics belong to the registration token and not to the account, so a new
- * install, a new token and a sign-in all start without them.
+ * Topics belong to the installation ID and not to the account, so a new
+ * install, a new ID and a sign-in all start without them.
  * `subscribeToTopic` is idempotent, so repeating it costs nothing.
  */
 class FcmTopicSynchronizer @Inject constructor(

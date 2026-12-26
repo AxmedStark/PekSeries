@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.75] - 2026-12-27
+### Changed
+- **Newer Way to Register for Notifications:** Firebase now knows the phone by its installation ID instead of a registration token, which Firebase has marked as outdated. Notifications work as before.
+
 ## [1.11.74] - 2026-12-27
 ### Added
 - **Usage Statistics:** The app counts opened screens, sign-ins, added and removed shows, and taps on notifications, in Firebase Analytics. It never sends a name, an email address, a search text or which show it was. Only the version for Google Play sends them, test builds send nothing.

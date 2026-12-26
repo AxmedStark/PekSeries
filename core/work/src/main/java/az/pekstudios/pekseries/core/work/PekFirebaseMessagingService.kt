@@ -43,15 +43,17 @@ class PekFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     /**
-     * A new registration token starts with no topic subscriptions, and FCM does
+     * A new installation ID starts with no topic subscriptions, and FCM does
      * not carry the old ones over, so every topic has to be re-applied.
+     * FCM also calls this after an update of the app and about once a week.
      *
      * Blocks like [onMessageReceived], until Android has the request. From then
      * on it does not matter whether the process lives.
      */
-    override fun onNewToken(token: String) {
-        super.onNewToken(token)
-        Timber.i("FCM token rotated; re-subscribing topics")
+    override fun onRegistered(installationId: String) {
+        super.onRegistered(installationId)
+        // Only debug builds write it. The Firebase console can send a test message to it.
+        Timber.d("Registered for notifications as %s", installationId)
         runBlocking { topicSync.syncNow() }
     }
 
