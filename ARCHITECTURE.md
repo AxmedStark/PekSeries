@@ -88,10 +88,10 @@ graph TD
 | `:core:ui` | Shared Composables about shows: `ShowCard`. Everything else a screen is built from comes from `:platform:ui`. |
 | `:core:work` | FCM service, the background sync of its topics and the deep-link contract. |
 | `:core:testing` | Fakes and test data, shared by every test. |
-| `:platform:common` | `PekResult`, `DataError` and the online check: what every layer of every Pek app needs. Plain Kotlin, in `pek-platform/common`. |
-| `:platform:network` | The HTTP client (cache, time limit, retry), the translation of exceptions into `DataError`, and the online check, in `pek-platform/network`. |
-| `:platform:ui` | The one theme (always dark: colors, text styles, window, system bars) plus shared Composables: `PekCard`, `Poster`, `UserPhoto`, `PekButton`, `PekOutlinedButton`, `PekLoadingView`, `PekErrorView`, `PekEmptyView`, `NotificationBlockCard`. Each has a preview, and picture tests notice when one looks different. In `pek-platform/ui`. |
-| `:platform:testing` | The test libraries, `MainDispatcherRule` and `FakeNetworkMonitor`, in `pek-platform/testing`. |
+| `:platform:common` | `PekResult`, `DataError` and the online check: what every layer of every Pek app needs. Plain Kotlin, in `pek-platform/modules/common`. |
+| `:platform:network` | The HTTP client (cache, time limit, retry), the translation of exceptions into `DataError`, and the online check, in `pek-platform/modules/network`. |
+| `:platform:ui` | The one theme (always dark: colors, text styles, window, system bars) plus shared Composables: `PekCard`, `Poster`, `UserPhoto`, `PekButton`, `PekOutlinedButton`, `PekLoadingView`, `PekErrorView`, `PekEmptyView`, `NotificationBlockCard`. Each has a preview, and picture tests notice when one looks different. In `pek-platform/modules/ui`. |
+| `:platform:testing` | The test libraries, `MainDispatcherRule` and `FakeNetworkMonitor`, in `pek-platform/modules/testing`. |
 | `:benchmark` | Measures the installed app from the outside and records its baseline profile. Ships nothing. |
 | `:feature:*` | One screen each: Composable + ViewModel. Depends on `:core:domain`, never on `:core:data`. |
 
@@ -154,6 +154,11 @@ requests are not batched.
 about shows or PekSeries: the `:platform:*` modules, the convention plugins in
 `build-logic`, the library versions in `gradle/libs.versions.toml`, the detekt
 rules in `config` and the steps that prepare a PR check in `.github/actions`.
+It is a [repository of its own](https://github.com/AxmedStark/pek-platform), linked
+here as a git submodule. The app builds the linked commit together with its own
+code, so nothing has to be published, and a change there reaches this app only
+with a PR that moves the link.
+
 The root project applies `pek.checks`: format, detekt and test coverage of the
 whole repo.
 

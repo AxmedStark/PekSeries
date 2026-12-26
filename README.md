@@ -20,6 +20,15 @@ behind it.
 
 **1. Clone and add your secrets**
 
+The code that all Pek apps share is in its own repository,
+[pek-platform](https://github.com/AxmedStark/pek-platform). This one links to a
+commit of it, in the folder `pek-platform`. Load it after cloning, and again
+whenever a pull changed the link:
+
+```bash
+git submodule update --init
+```
+
 ```bash
 cp secrets.properties.example secrets.properties
 ```
@@ -105,6 +114,10 @@ Also gitignored: `google-services.json`, `firebase-key.json`, `*.jks`.
 ./gradlew assembleProdRelease       # minified release build
 ./gradlew bundleProdRelease         # AAB for Play Store
 ```
+
+To change shared code, open a pull request in
+[pek-platform](https://github.com/AxmedStark/pek-platform#change-something), then
+move the link here. Dependabot suggests that once a week.
 
 Verify a deep link without waiting for a real push:
 
