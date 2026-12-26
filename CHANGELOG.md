@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.80] - 2026-12-27
+### Changed
+- **Name of the Dev Build:** The dev builds are called "PekSeries" again. The DEV badge on the icon stays.
+
 ## [1.11.79] - 2026-12-27
 ### Added
 - **Test Builds for QA:** A tag that begins with `qa-` builds `devDebug` and `prodDebug` and sends both to the testers in Firebase App Tester, together with the list of changes. It has its own Google Cloud login that can do nothing else.
