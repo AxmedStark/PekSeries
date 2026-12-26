@@ -1,11 +1,13 @@
 package az.pekstudios.pekseries.core.data.repository
 
+import az.pekstudios.pekseries.core.domain.analytics.AnalyticsEvent
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.network.remote.TvMazeApi
 import az.pekstudios.pekseries.core.network.remote.TvMazeShowDto
+import az.pekstudios.pekseries.core.testing.analytics.FakeAnalytics
 import az.pekstudios.platform.common.DataError
 import az.pekstudios.platform.common.PekResult
 import az.pekstudios.platform.network.CacheRule
@@ -52,7 +54,8 @@ class SubscriptionRepositoryImplTest {
         every { subscribeToTopic(any()) } returns Tasks.forResult(null)
         every { unsubscribeFromTopic(any()) } returns Tasks.forResult(null)
     }
-    private val repository = SubscriptionRepositoryImpl(tvMazeApi, firestore, auth, messaging)
+    private val analytics = FakeAnalytics()
+    private val repository = SubscriptionRepositoryImpl(tvMazeApi, firestore, auth, messaging, analytics)
 
     @Test
     fun `a new subscription stores both ids`() = runTest {
@@ -131,6 +134,31 @@ class SubscriptionRepositoryImplTest {
         every { removed.delete() } returns Tasks.forResult(null)
         remove("10")
         assertThat(changes()).isEqualTo(2)
+    }
+
+    /** Offline the server answers much later, when the app may be closed. */
+    @Test
+    fun `adding and removing a show are reported before the server answers`() = runTest(UnconfinedTestDispatcher()) {
+        val added = givenDocument("10", exists = false)
+        every { added.set(any()) } returns TaskCompletionSource<Void>().task
+        backgroundScope.launch { add("10") }
+        assertThat(analytics.events).containsExactly(AnalyticsEvent.ShowAdded)
+
+        val removed = givenDocument("10", exists = true)
+        every { removed.delete() } returns TaskCompletionSource<Void>().task
+        backgroundScope.launch { remove("10") }
+        assertThat(analytics.events).containsExactly(AnalyticsEvent.ShowAdded, AnalyticsEvent.ShowRemoved).inOrder()
+    }
+
+    @Test
+    fun `a show that is already added or removed is not reported again`() = runTest {
+        givenDocument("10", exists = true)
+        add("10")
+
+        givenDocument("20", exists = false)
+        remove("20")
+
+        assertThat(analytics.events).isEmpty()
     }
 
     /** Offline the server does not answer, but Firestore already has the change, so the lists are old. */

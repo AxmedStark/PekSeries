@@ -1,6 +1,8 @@
 package az.pekstudios.pekseries.core.data.repository
 
 import app.cash.turbine.test
+import az.pekstudios.pekseries.core.domain.analytics.AnalyticsEvent
+import az.pekstudios.pekseries.core.testing.analytics.FakeAnalytics
 import az.pekstudios.platform.common.DataError
 import az.pekstudios.platform.common.PekResult
 import com.google.android.gms.tasks.Tasks
@@ -20,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.IOException
 import java.util.Base64
 
 /** Android has the JSON reader for the Google token, so the tests need an emulated one. */
@@ -36,7 +39,29 @@ class AuthRepositoryImplTest {
         every { providerData } returns listOf(google)
     }
     private val auth = mockk<FirebaseAuth> { every { currentUser } returns user }
-    private val repository = AuthRepositoryImpl(auth)
+    private val analytics = FakeAnalytics()
+    private val repository = AuthRepositoryImpl(auth, analytics)
+
+    @Test
+    fun `signing in is reported once it has worked`() = runTest {
+        every { auth.signInWithCredential(any()) } returns Tasks.forException(IOException("offline"))
+        repository.signInWithGoogle(tokenOf("google-1"))
+        assertThat(analytics.events).isEmpty()
+
+        every { auth.signInWithCredential(any()) } returns Tasks.forResult(mockk())
+        repository.signInWithGoogle(tokenOf("google-1"))
+        assertThat(analytics.events).containsExactly(AnalyticsEvent.SignedIn)
+    }
+
+    /** It is the last step before the account is deleted, not a new sign-in. */
+    @Test
+    fun `confirming the account is not reported as signing in`() = runTest {
+        every { user.reauthenticate(any()) } returns Tasks.forResult(null)
+
+        repository.confirmAccount(tokenOf("google-1"))
+
+        assertThat(analytics.events).isEmpty()
+    }
 
     @Test
     fun `the signed-in user is confirmed with their Google account`() = runTest {

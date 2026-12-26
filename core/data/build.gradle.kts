@@ -15,9 +15,12 @@ dependencies {
     implementation(projects.core.network)
     implementation(projects.platform.network)
 
+    // Also adds the steps before a crash to the crash report.
+    implementation(libs.firebase.analytics)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.messaging)
+    implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.kotlinx.coroutines.android)
 

@@ -5,6 +5,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import az.pekstudios.pekseries.core.domain.analytics.AppScreen
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.feature.detail.DetailScreen
 import az.pekstudios.pekseries.feature.notifications.NotificationsScreen
@@ -27,11 +28,13 @@ internal class DetailRoute private constructor(private val showKey: String) {
 /** The screens that open on top of each other. The tabs are inside the main one. */
 internal fun NavGraphBuilder.pekSeriesScreens(
     navController: NavController,
+    onScreenOpened: (AppScreen) -> Unit,
     onLogout: () -> Unit,
     onDeleteAccount: () -> Unit,
 ) {
     composable<MainRoute> {
         PekSeriesMainContent(
+            onScreenOpened = onScreenOpened,
             onLogout = onLogout,
             onDeleteAccount = onDeleteAccount,
             onNavigateToDetail = navController::openShow,
@@ -40,6 +43,7 @@ internal fun NavGraphBuilder.pekSeriesScreens(
     }
 
     composable<NotificationsRoute> {
+        OpenedScreen(AppScreen.Notifications, onScreenOpened)
         NotificationsScreen(
             onBack = { navController.popBackStack() },
             onShowClick = navController::openShow,
@@ -47,6 +51,7 @@ internal fun NavGraphBuilder.pekSeriesScreens(
     }
 
     composable<DetailRoute> { backStackEntry ->
+        OpenedScreen(AppScreen.ShowDetails, onScreenOpened)
         DetailScreen(
             showId = backStackEntry.openShowId(),
             onBackClick = { navController.popBackStack() },
