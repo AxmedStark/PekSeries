@@ -29,8 +29,10 @@ jobs:
         with:
           submodules: true
 
-      - name: Release check tests
-        run: bash .github/scripts/check-release.test.sh
+      - name: Release and QA script tests
+        run: |
+          bash .github/scripts/check-release.test.sh
+          bash .github/scripts/qa-notes.test.sh
 
       - name: Set up the build
         uses: ./pek-platform/.github/actions/setup-build

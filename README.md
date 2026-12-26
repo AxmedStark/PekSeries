@@ -50,6 +50,7 @@ gitignored, so every developer supplies their own.
 ## Build variants
 
 Two flavors (`dev`, `prod`) times two main build types gives four variants.
+The `dev` ones are called "PekSeries DEV" and have a DEV badge on the icon.
 
 | Variant | Notes |
 |---|---|
@@ -127,12 +128,13 @@ adb shell am start -a android.intent.action.VIEW -d "pekseries://show/1"
 
 ## CI/CD
 
-Three GitHub Actions workflows:
+Four GitHub Actions workflows:
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | [`pr.yml`](.github/workflows/pr.yml) | PR / push to `main` | three jobs at the same time: all unit tests with coverage, `devDebug` with lint, and `prodRelease` to prove R8 has not broken Gson/Room reflection. `Build, test and lint` passes when all three did |
 | [`release.yml`](.github/workflows/release.yml) | tag `v*`, or manual | check the commit, build a **signed** `bundleProdRelease`, verify the signature, wait for approval, upload to Google Play |
+| [`qa.yml`](.github/workflows/qa.yml) | tag `qa-*` | build `devDebug` and `prodDebug` and send both to the testers |
 | [`deploy-firebase.yml`](.github/workflows/deploy-firebase.yml) | change in `functions/`, `firestore.rules` or `firebase.json` on `main`, or manual | test the push job, wait for approval, deploy it and the Firestore rules |
 
 Secrets are exported as environment variables rather than written to disk —
@@ -147,13 +149,45 @@ Settings → Secrets and variables → Actions.
 
 | Secret | Used by | How to produce it |
 |---|---|---|
-| `TMDB_API_KEY` | both | From your TMDB account |
-| `GOOGLE_SERVICES_JSON_BASE64` | both | `base64 -i app/google-services.json \| pbcopy` |
+| `TMDB_API_KEY` | release, QA | From your TMDB account |
+| `GOOGLE_SERVICES_JSON_BASE64` | release, QA | `base64 -i app/google-services.json \| pbcopy` |
 | `PEKSERIES_KEYSTORE_BASE64` | release | `base64 -i upload.jks \| pbcopy` |
 | `PEKSERIES_KEYSTORE_PASSWORD` | release | Keystore password |
 | `PEKSERIES_KEY_ALIAS` | release | Signing key alias |
 | `PEKSERIES_KEY_PASSWORD` | release | Signing key password |
+| `QA_KEYSTORE_BASE64` | QA, stored in the `qa` environment | See [Test builds for QA](#test-builds-for-qa) |
 | `PLAY_SERVICE_ACCOUNT_JSON` | release, stored in the `play-store` environment | JSON key of a Google Cloud service account that is invited in Play Console → Users and permissions (paste whole file) |
+
+### Test builds for QA
+
+Push a tag that begins with `qa-`, on any commit, also before the merge:
+
+```bash
+git tag qa-1.11.79 && git push origin qa-1.11.79
+```
+
+About ten minutes later the testers get `devDebug` and `prodDebug` in Firebase App
+Tester, with the tag and the changes of this version. For the next build of the
+same version add a number: `qa-1.11.79-2`. A `qa-` tag never reaches Google Play.
+
+Both builds have the same application id, so the second one replaces the first on
+a phone. The name "PekSeries DEV" and the badge on the icon show which one it is.
+
+Set up once:
+
+1. Firebase console → App Distribution → **Get started**.
+2. In Google Cloud Shell, in a clone of this repo. Run it again to add testers:
+
+```bash
+bash .github/scripts/setup-qa-build.sh <project-id> <tester email>
+```
+
+3. Settings → Environments → New environment, named `qa`. Add the two variables that the script prints.
+4. Add the debug key that Firebase already knows, so that Google sign-in works in the test builds:
+
+```bash
+base64 -i ~/.android/debug.keystore | gh secret set QA_KEYSTORE_BASE64 --env qa --repo AxmedStark/PekSeries
+```
 
 ### Release approval, set up once
 
