@@ -1,10 +1,10 @@
-import az.pekstudios.pekseries.buildlogic.PekBuildConfig
-import az.pekstudios.pekseries.buildlogic.RELEASE_SIGNING_CONFIG
-import az.pekstudios.pekseries.buildlogic.configureCoverage
-import az.pekstudios.pekseries.buildlogic.configureFlavors
-import az.pekstudios.pekseries.buildlogic.configureKotlinAndroid
-import az.pekstudios.pekseries.buildlogic.configureReleaseSigning
-import az.pekstudios.pekseries.buildlogic.readAppVersion
+import az.pekstudios.platform.buildlogic.PekBuildConfig
+import az.pekstudios.platform.buildlogic.RELEASE_SIGNING_CONFIG
+import az.pekstudios.platform.buildlogic.configureCoverage
+import az.pekstudios.platform.buildlogic.configureFlavors
+import az.pekstudios.platform.buildlogic.configureKotlinAndroid
+import az.pekstudios.platform.buildlogic.configureReleaseSigning
+import az.pekstudios.platform.buildlogic.readAppVersion
 import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -23,7 +23,6 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             val signed = configureReleaseSigning(this)
 
             defaultConfig {
-                applicationId = PekBuildConfig.APPLICATION_ID
                 targetSdk = PekBuildConfig.TARGET_SDK
                 versionCode = appVersion.versionCode
                 versionName = appVersion.versionName

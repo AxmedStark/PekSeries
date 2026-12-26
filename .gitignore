@@ -4,7 +4,6 @@ build/
 */build/
 **/build/
 buildSrc/build/
-build-logic/**/build/
 captures/
 .externalNativeBuild
 .cxx/

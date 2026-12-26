@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.pekseries.android.feature)
+    alias(libs.plugins.pek.android.feature)
 }
 
 android {

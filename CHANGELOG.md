@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.67] - 2026-12-26
+### Changed
+- **Shared Build Setup:** The build plugins and the list of library versions move to the new folder `pek-platform`. It collects everything that other Pek apps can use too, and later becomes its own repository. The app itself does not change.
+
 ## [1.11.66] - 2026-12-26
 ### Changed
 - **Push Job on Node 24:** The push job and its tests move from Node 22 to 24. One of its Firebase packages already asks for 24.12 or newer, and Google supports Node 24 a year longer, until April 2028.

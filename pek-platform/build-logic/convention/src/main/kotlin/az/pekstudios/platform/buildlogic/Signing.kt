@@ -1,15 +1,17 @@
-package az.pekstudios.pekseries.buildlogic
+package az.pekstudios.platform.buildlogic
 
 import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.Project
 
 const val RELEASE_SIGNING_CONFIG = "release"
 
-internal object SigningKeys {
-    const val STORE_FILE = "PEKSERIES_KEYSTORE_FILE"
-    const val STORE_PASSWORD = "PEKSERIES_KEYSTORE_PASSWORD"
-    const val KEY_ALIAS = "PEKSERIES_KEY_ALIAS"
-    const val KEY_PASSWORD = "PEKSERIES_KEY_PASSWORD"
+/** Every app has its own names: `MYAPP_KEYSTORE_FILE` for a project called MyApp. */
+private class SigningKeys(projectName: String) {
+    private val prefix = projectName.uppercase()
+    val storeFile = "${prefix}_KEYSTORE_FILE"
+    val storePassword = "${prefix}_KEYSTORE_PASSWORD"
+    val keyAlias = "${prefix}_KEY_ALIAS"
+    val keyPassword = "${prefix}_KEY_PASSWORD"
 }
 
 /**
@@ -25,10 +27,11 @@ internal object SigningKeys {
  */
 internal fun Project.configureReleaseSigning(extension: ApplicationExtension): Boolean {
     val secrets = readSecrets()
+    val keys = SigningKeys(rootProject.name)
 
-    val keystorePath = secrets[SigningKeys.STORE_FILE]
+    val keystorePath = secrets[keys.storeFile]
     if (keystorePath.isEmpty()) {
-        logger.info("PekSeries: no release keystore configured; release builds will be unsigned.")
+        logger.info("${rootProject.name}: no release keystore configured; release builds will be unsigned.")
         return false
     }
 
@@ -37,7 +40,7 @@ internal fun Project.configureReleaseSigning(extension: ApplicationExtension): B
 
     if (keystore == null) {
         logger.warn(
-            "PekSeries: ${SigningKeys.STORE_FILE} points at '$keystorePath' but no such file exists. " +
+            "${rootProject.name}: ${keys.storeFile} points at '$keystorePath' but no such file exists. " +
                 "Release builds will be unsigned.",
         )
         return false
@@ -45,9 +48,9 @@ internal fun Project.configureReleaseSigning(extension: ApplicationExtension): B
 
     extension.signingConfigs.create(RELEASE_SIGNING_CONFIG) {
         storeFile = keystore
-        storePassword = secrets.require(SigningKeys.STORE_PASSWORD)
-        keyAlias = secrets.require(SigningKeys.KEY_ALIAS)
-        keyPassword = secrets.require(SigningKeys.KEY_PASSWORD)
+        storePassword = secrets.require(keys.storePassword)
+        keyAlias = secrets.require(keys.keyAlias)
+        keyPassword = secrets.require(keys.keyPassword)
     }
     return true
 }

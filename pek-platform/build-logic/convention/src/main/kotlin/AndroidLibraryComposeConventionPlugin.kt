@@ -1,4 +1,4 @@
-import az.pekstudios.pekseries.buildlogic.configureAndroidCompose
+import az.pekstudios.platform.buildlogic.configureAndroidCompose
 import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project

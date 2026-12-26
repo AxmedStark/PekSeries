@@ -1,5 +1,5 @@
-import az.pekstudios.pekseries.buildlogic.library
-import az.pekstudios.pekseries.buildlogic.libs
+import az.pekstudios.platform.buildlogic.library
+import az.pekstudios.platform.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies

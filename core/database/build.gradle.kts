@@ -1,7 +1,7 @@
 plugins {
-    alias(libs.plugins.pekseries.android.library)
-    alias(libs.plugins.pekseries.android.hilt)
-    alias(libs.plugins.pekseries.android.room)
+    alias(libs.plugins.pek.android.library)
+    alias(libs.plugins.pek.android.hilt)
+    alias(libs.plugins.pek.android.room)
 }
 
 android {

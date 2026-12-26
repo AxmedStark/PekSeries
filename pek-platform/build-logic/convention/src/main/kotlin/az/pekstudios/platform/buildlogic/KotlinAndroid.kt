@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.buildlogic
+package az.pekstudios.platform.buildlogic
 
 import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Project
@@ -39,8 +39,8 @@ internal fun Project.configureKotlinAndroid(extension: CommonExtension) {
 
     tasks.withType(Test::class.java).configureEach {
         // Gradle 9 fails a Test task that discovers nothing. In a multi-module
-        // build that is normal: :core:network and :core:ui carry no unit tests,
-        // and an aggregate `./gradlew test` should not fail because of it.
+        // build that is normal: not every module has unit tests, and an aggregate
+        // `./gradlew test` should not fail because of it.
         failOnNoDiscoveredTests.set(false)
     }
 

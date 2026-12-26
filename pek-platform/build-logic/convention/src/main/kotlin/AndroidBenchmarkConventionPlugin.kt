@@ -1,7 +1,7 @@
-import az.pekstudios.pekseries.buildlogic.FLAVOR_DIMENSION
-import az.pekstudios.pekseries.buildlogic.PekBuildConfig
-import az.pekstudios.pekseries.buildlogic.PekFlavor
-import az.pekstudios.pekseries.buildlogic.configureKotlinAndroid
+import az.pekstudios.platform.buildlogic.FLAVOR_DIMENSION
+import az.pekstudios.platform.buildlogic.PekBuildConfig
+import az.pekstudios.platform.buildlogic.PekFlavor
+import az.pekstudios.platform.buildlogic.configureKotlinAndroid
 import com.android.build.api.dsl.TestExtension
 import com.android.build.api.variant.TestAndroidComponentsExtension
 import org.gradle.api.Plugin

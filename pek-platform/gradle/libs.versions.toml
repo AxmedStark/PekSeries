@@ -160,13 +160,13 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 
 # Convention plugins provided by build-logic
-pekseries-android-application = { id = "pekseries.android.application" }
-pekseries-android-application-compose = { id = "pekseries.android.application.compose" }
-pekseries-android-benchmark = { id = "pekseries.android.benchmark" }
-pekseries-android-library = { id = "pekseries.android.library" }
-pekseries-android-library-compose = { id = "pekseries.android.library.compose" }
-pekseries-android-feature = { id = "pekseries.android.feature" }
-pekseries-android-hilt = { id = "pekseries.android.hilt" }
-pekseries-android-room = { id = "pekseries.android.room" }
-pekseries-android-firebase = { id = "pekseries.android.firebase" }
-pekseries-jvm-library = { id = "pekseries.jvm.library" }
+pek-android-application = { id = "pek.android.application" }
+pek-android-application-compose = { id = "pek.android.application.compose" }
+pek-android-benchmark = { id = "pek.android.benchmark" }
+pek-android-library = { id = "pek.android.library" }
+pek-android-library-compose = { id = "pek.android.library.compose" }
+pek-android-feature = { id = "pek.android.feature" }
+pek-android-hilt = { id = "pek.android.hilt" }
+pek-android-room = { id = "pek.android.room" }
+pek-android-firebase = { id = "pek.android.firebase" }
+pek-jvm-library = { id = "pek.jvm.library" }

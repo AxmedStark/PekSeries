@@ -1,10 +1,10 @@
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 
 plugins {
-    alias(libs.plugins.pekseries.android.application)
-    alias(libs.plugins.pekseries.android.application.compose)
-    alias(libs.plugins.pekseries.android.hilt)
-    alias(libs.plugins.pekseries.android.firebase)
+    alias(libs.plugins.pek.android.application)
+    alias(libs.plugins.pek.android.application.compose)
+    alias(libs.plugins.pek.android.hilt)
+    alias(libs.plugins.pek.android.firebase)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
@@ -12,6 +12,7 @@ plugins {
 
 android {
     namespace = "az.pekstudios.pekseries"
+    defaultConfig.applicationId = "az.pekstudios.pekseries"
 
     // With the merged manifest, so that a test can check it.
     testOptions.unitTests.isIncludeAndroidResources = true
@@ -22,7 +23,7 @@ android {
         matching { it.name in setOf("release", "benchmark") }.configureEach {
             configure<CrashlyticsExtension> {
                 mappingFileUploadEnabled = providers
-                    .gradleProperty("pekseries.uploadCrashMapping")
+                    .gradleProperty("pek.uploadCrashMapping")
                     .map(String::toBoolean)
                     .getOrElse(false)
             }

@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.pekseries.jvm.library)
+    alias(libs.plugins.pek.jvm.library)
 }
 
 dependencies {

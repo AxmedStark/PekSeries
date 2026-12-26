@@ -1,5 +1,5 @@
 pluginManagement {
-    includeBuild("build-logic")
+    includeBuild("pek-platform/build-logic")
 
     repositories {
         google {
@@ -23,6 +23,12 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+    }
+    // The same versions in every Pek app.
+    versionCatalogs {
+        create("libs") {
+            from(files("pek-platform/gradle/libs.versions.toml"))
+        }
     }
 }
 

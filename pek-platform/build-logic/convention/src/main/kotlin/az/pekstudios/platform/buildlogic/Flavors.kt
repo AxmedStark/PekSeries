@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.buildlogic
+package az.pekstudios.platform.buildlogic
 
 import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.Project
@@ -54,8 +54,8 @@ internal fun Project.configureFlavors(extension: ApplicationExtension) {
 
     if (!useSeparateAppId) {
         logger.info(
-            "PekSeries: dev flavor shares the applicationId with prod. " +
-                "Register '${PekBuildConfig.APPLICATION_ID}.debug' in the Firebase console, " +
+            "${rootProject.name}: dev flavor shares the applicationId with prod. " +
+                "Register '<applicationId>.debug' in the Firebase console, " +
                 "then set ${PekBuildConfig.DEV_SEPARATE_APP_ID_PROPERTY}=true to install both builds at once.",
         )
     }

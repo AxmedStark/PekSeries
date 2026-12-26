@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.pekseries.android.benchmark)
+    alias(libs.plugins.pek.android.benchmark)
 }
 
 android {

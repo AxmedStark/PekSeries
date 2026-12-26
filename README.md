@@ -58,7 +58,7 @@ register `az.pekstudios.pekseries.debug` in the Firebase console, re-download
 `google-services.json`, then set in `gradle.properties`:
 
 ```properties
-pekseries.devSeparateApplicationId=true
+pek.devSeparateApplicationId=true
 ```
 
 ## Versioning
@@ -211,7 +211,7 @@ the recording would remove the app first. It only opens and scrolls screens. R8
 renames classes, so record on a build without it:
 
 ```bash
-./gradlew :app:installProdBenchmark :benchmark:installBenchmark -Ppekseries.keepNames=true
+./gradlew :app:installProdBenchmark :benchmark:installBenchmark -Ppek.keepNames=true
 ```
 
 ```bash
@@ -231,7 +231,7 @@ through `Timber.e` with an exception. Warnings are added to the next report as
 notes. Debug builds send nothing, see `app/src/debug/AndroidManifest.xml`.
 
 A release built by hand does not upload its `mapping.txt`, so its crashes are not
-readable. Add `-Ppekseries.uploadCrashMapping=true` if you need them to be.
+readable. Add `-Ppek.uploadCrashMapping=true` if you need them to be.
 
 ## Cloud Functions
 

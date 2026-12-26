@@ -1,8 +1,8 @@
 import java.util.Properties
 
 plugins {
-    alias(libs.plugins.pekseries.android.library)
-    alias(libs.plugins.pekseries.android.hilt)
+    alias(libs.plugins.pek.android.library)
+    alias(libs.plugins.pek.android.hilt)
 }
 
 // Environment first so CI never has to write a file to disk; secrets.properties

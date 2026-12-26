@@ -1,6 +1,6 @@
 plugins {
-    alias(libs.plugins.pekseries.android.library)
-    alias(libs.plugins.pekseries.android.library.compose)
+    alias(libs.plugins.pek.android.library)
+    alias(libs.plugins.pek.android.library.compose)
     alias(libs.plugins.roborazzi)
 }
 
