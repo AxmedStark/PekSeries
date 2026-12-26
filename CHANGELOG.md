@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.64] - 2026-12-26
+### Changed
+- **Kotlin 2.5:** Kotlin 2.5.0 and kotlinx.serialization 1.13.0. The newest Hilt (2.61) reads classes only up to Kotlin 2.4, so the build gives Hilt's code generator a newer Kotlin library until Hilt supports 2.5.
+
 ## [1.11.63] - 2026-12-26
 ### Fixed
 - **Test of the Push Job Alert:** The setup script sent its only test two minutes after creating the alert, which was too early, so no email came. It now repeats the test for 15 minutes. Only one email is sent.
