@@ -50,10 +50,10 @@ updates:
           - patch
 
   - package-ecosystem: github-actions
-    # "/" only covers the workflows, not our own actions.
+    # "/" only covers the workflows, not the shared actions.
     directories:
       - /
-      - /.github/actions/*
+      - /pek-platform/.github/actions/*
     schedule:
       interval: weekly
     cooldown:
