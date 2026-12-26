@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.buildlogic
+package az.pekstudios.platform.buildlogic
 
 import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
 import org.gradle.api.Project

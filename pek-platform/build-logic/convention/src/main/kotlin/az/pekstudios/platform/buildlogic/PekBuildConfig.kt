@@ -1,15 +1,9 @@
-package az.pekstudios.pekseries.buildlogic
+package az.pekstudios.platform.buildlogic
 
 import org.gradle.api.JavaVersion
 
-/**
- * Single source of truth for values that must be identical across every module.
- * Previously these were copy-pasted into all twelve build files, which is how
- * they drift apart.
- */
+/** Values that are the same in every module of every Pek app. */
 object PekBuildConfig {
-    const val APPLICATION_ID = "az.pekstudios.pekseries"
-
     const val COMPILE_SDK = 37
     const val COMPILE_SDK_MINOR = 1
     const val MIN_SDK = 26
@@ -25,16 +19,16 @@ object PekBuildConfig {
     const val BENCHMARK_BUILD_TYPE = "benchmark"
 
     /** Opt-in gradle property: builds [BENCHMARK_BUILD_TYPE] without R8, to record a baseline profile. */
-    const val KEEP_NAMES_PROPERTY = "pekseries.keepNames"
+    const val KEEP_NAMES_PROPERTY = "pek.keepNames"
 
     /**
      * Opt-in gradle property. When true the `dev` flavor installs as
-     * `az.pekstudios.pekseries.debug`, side by side with the Play Store build.
+     * `<applicationId>.debug`, side by side with the Play Store build.
      *
      * This requires a matching Android app registered in the Firebase console,
      * otherwise the google-services plugin fails the build with
      * "No matching client found for package name". Defaults to false so the
      * project builds against the existing single-client google-services.json.
      */
-    const val DEV_SEPARATE_APP_ID_PROPERTY = "pekseries.devSeparateApplicationId"
+    const val DEV_SEPARATE_APP_ID_PROPERTY = "pek.devSeparateApplicationId"
 }

@@ -131,12 +131,16 @@ requests are not batched.
 
 ## Build logic
 
-`build-logic` is an included build exposing convention plugins, so a module
-build file states only what is genuinely specific to it:
+`pek-platform` holds what other Pek apps can use too, so nothing in it may know
+about shows or PekSeries. For now that is the build setup: the convention plugins
+in `build-logic` and the library versions in `gradle/libs.versions.toml`.
+
+The plugins mean that a module build file states only what is genuinely specific
+to it:
 
 ```kotlin
 plugins {
-    alias(libs.plugins.pekseries.android.feature)
+    alias(libs.plugins.pek.android.feature)
 }
 
 android {
@@ -149,9 +153,9 @@ dependencies {
 }
 ```
 
-Available: `pekseries.android.{application, application.compose, benchmark,
-library, library.compose, feature, hilt, room, firebase}` and
-`pekseries.jvm.library` for a module of plain Kotlin.
+Available: `pek.android.{application, application.compose, benchmark, library,
+library.compose, feature, hilt, room, firebase}` and `pek.jvm.library` for a
+module of plain Kotlin.
 
 A module lists only what its own code uses. Two modules bring more with them:
 `:core:domain` brings `:core:model`, and `:core:testing` brings the test

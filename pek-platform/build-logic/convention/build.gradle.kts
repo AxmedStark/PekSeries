@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "az.pekstudios.pekseries.buildlogic"
+group = "az.pekstudios.platform.buildlogic"
 
 kotlin {
     jvmToolchain(17)
@@ -23,43 +23,43 @@ tasks.named<Jar>("jar") {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "pekseries.android.application"
+            id = "pek.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidApplicationCompose") {
-            id = "pekseries.android.application.compose"
+            id = "pek.android.application.compose"
             implementationClass = "AndroidApplicationComposeConventionPlugin"
         }
         register("androidBenchmark") {
-            id = "pekseries.android.benchmark"
+            id = "pek.android.benchmark"
             implementationClass = "AndroidBenchmarkConventionPlugin"
         }
         register("androidLibrary") {
-            id = "pekseries.android.library"
+            id = "pek.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidLibraryCompose") {
-            id = "pekseries.android.library.compose"
+            id = "pek.android.library.compose"
             implementationClass = "AndroidLibraryComposeConventionPlugin"
         }
         register("androidFeature") {
-            id = "pekseries.android.feature"
+            id = "pek.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
         register("androidHilt") {
-            id = "pekseries.android.hilt"
+            id = "pek.android.hilt"
             implementationClass = "AndroidHiltConventionPlugin"
         }
         register("androidRoom") {
-            id = "pekseries.android.room"
+            id = "pek.android.room"
             implementationClass = "AndroidRoomConventionPlugin"
         }
         register("jvmLibrary") {
-            id = "pekseries.jvm.library"
+            id = "pek.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"
         }
         register("androidFirebase") {
-            id = "pekseries.android.firebase"
+            id = "pek.android.firebase"
             implementationClass = "AndroidFirebaseConventionPlugin"
         }
     }

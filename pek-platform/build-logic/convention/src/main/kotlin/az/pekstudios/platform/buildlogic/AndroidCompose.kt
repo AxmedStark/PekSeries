@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.buildlogic
+package az.pekstudios.platform.buildlogic
 
 import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Project
@@ -21,7 +21,7 @@ internal fun Project.configureAndroidCompose(extension: CommonExtension) {
         stabilityConfigurationFiles.add(
             rootProject.layout.projectDirectory.file("config/compose/stability.conf"),
         )
-        if (providers.gradleProperty("pekseries.composeReports").isPresent) {
+        if (providers.gradleProperty("pek.composeReports").isPresent) {
             reportsDestination.set(layout.buildDirectory.dir("compose-reports"))
         }
     }

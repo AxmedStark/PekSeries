@@ -1,8 +1,8 @@
-import az.pekstudios.pekseries.buildlogic.PekBuildConfig
-import az.pekstudios.pekseries.buildlogic.configureCoverage
-import az.pekstudios.pekseries.buildlogic.configureKotlinAndroid
-import az.pekstudios.pekseries.buildlogic.library
-import az.pekstudios.pekseries.buildlogic.libs
+import az.pekstudios.platform.buildlogic.PekBuildConfig
+import az.pekstudios.platform.buildlogic.configureCoverage
+import az.pekstudios.platform.buildlogic.configureKotlinAndroid
+import az.pekstudios.platform.buildlogic.library
+import az.pekstudios.platform.buildlogic.libs
 import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
