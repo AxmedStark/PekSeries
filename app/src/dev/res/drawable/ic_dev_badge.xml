@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The word DEV on a dark strip along the bottom of the icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#5B3418"
+        android:pathData="M0,73H108V108H0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M41,76.5H44C46.6,76.5 48,78.3 48,81C48,83.7 46.6,85.5 44,85.5H41ZM43.2,78.6V83.4H44C45.2,83.4 45.8,82.5 45.8,81C45.8,79.5 45.2,78.6 44,78.6ZM50.5,76.5H57.3V78.6H52.7V79.95H56.7V82.05H52.7V83.4H57.3V85.5H50.5ZM59.2,76.5H61.6L63.4,82.4L65.2,76.5H67.6L64.6,85.5H62.2Z" />
+</vector>

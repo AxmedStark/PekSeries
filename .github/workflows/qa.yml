@@ -1,0 +1,101 @@
+name: QA build
+
+on:
+  push:
+    tags: ['qa-*']
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    name: Build and send to the testers
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: qa
+    permissions:
+      contents: read
+      # Lets the job prove to Google Cloud which repo and environment it runs in.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: true
+
+      - name: Set up the build
+        uses: ./pek-platform/.github/actions/setup-build
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+
+      # Installed before the secrets arrive, so install scripts never see them.
+      - name: Install the Firebase CLI
+        run: npm install --global firebase-tools@16.0.1
+
+      # Every runner would make its own debug key. With one fixed key a new build
+      # installs over the last one, and Google sign-in accepts it.
+      - name: Restore the Firebase config and the test key
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          QA_KEYSTORE_BASE64: ${{ secrets.QA_KEYSTORE_BASE64 }}
+          GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_QA_SERVICE_ACCOUNT: ${{ vars.GCP_QA_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          for name in GOOGLE_SERVICES_JSON_BASE64 TMDB_API_KEY QA_KEYSTORE_BASE64 GCP_WORKLOAD_IDENTITY_PROVIDER GCP_QA_SERVICE_ACCOUNT; do
+            if [ -z "${!name}" ]; then
+              echo "::error::${name} is not set. See 'Test builds for QA' in README.md."
+              exit 1
+            fi
+          done
+          mkdir -p ~/.android
+          printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '\r\n ' | base64 --decode > app/google-services.json
+          printf '%s' "$QA_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > ~/.android/debug.keystore
+
+      - name: Stamp build number
+        run: sed -i "s/^VERSION_BUILD=.*/VERSION_BUILD=${GITHUB_RUN_NUMBER}/" version.properties
+
+      - name: Build devDebug and prodDebug
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: ./gradlew assembleDevDebug assembleProdDebug
+
+      - name: Check that both builds are signed with the test key
+        run: |
+          set -euo pipefail
+          KEY="$(keytool -exportcert -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | sha256sum | cut -d ' ' -f 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)"
+          for flavor in dev prod; do
+            CERTS="$("$APKSIGNER" verify --print-certs "app/build/outputs/apk/$flavor/debug/app-$flavor-debug.apk")"
+            grep -qF "SHA-256 digest: $KEY" <<< "$CERTS" || {
+              echo "::error::The $flavor build is not signed with the key from QA_KEYSTORE_BASE64."
+              exit 1
+            }
+          done
+
+      - name: Sign in to Google Cloud
+        uses: google-github-actions/auth@v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_QA_SERVICE_ACCOUNT }}
+
+      # The CLI prints a download link that works for an hour without a login.
+      # The logs of this repo are public, so that line is left out.
+      - name: Send both builds to the testers
+        run: |
+          set -euo pipefail
+          APP_ID="$(jq -er '.client[].client_info | select(.android_client_info.package_name == "az.pekstudios.pekseries") | .mobilesdk_app_id' app/google-services.json)"
+          for flavor in dev prod; do
+            bash .github/scripts/qa-notes.sh "${flavor}Debug" > "$RUNNER_TEMP/notes.txt"
+            firebase appdistribution:distribute "app/build/outputs/apk/$flavor/debug/app-$flavor-debug.apk" \
+              --app "$APP_ID" --groups qa --release-notes-file "$RUNNER_TEMP/notes.txt" 2>&1 |
+              sed -u '/Download the release binary/d'
+          done
+
+      - name: Clean up secrets from the runner
+        if: always()
+        run: rm -f app/google-services.json ~/.android/debug.keystore
