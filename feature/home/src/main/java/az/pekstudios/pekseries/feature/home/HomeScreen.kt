@@ -38,15 +38,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.pekstudios.pekseries.core.model.ShowId
-import az.pekstudios.pekseries.core.ui.component.NotificationBlockCard
-import az.pekstudios.pekseries.core.ui.component.PekEmptyView
-import az.pekstudios.pekseries.core.ui.component.PekErrorView
-import az.pekstudios.pekseries.core.ui.component.PekLoadingView
 import az.pekstudios.pekseries.core.ui.component.ShowCard
-import az.pekstudios.pekseries.core.ui.component.UpdateFailedLabel
-import az.pekstudios.pekseries.core.ui.component.UserPhoto
-import az.pekstudios.pekseries.core.ui.component.rememberNotificationBlock
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.NotificationBlockCard
+import az.pekstudios.platform.ui.component.PekEmptyView
+import az.pekstudios.platform.ui.component.PekErrorView
+import az.pekstudios.platform.ui.component.PekLoadingView
+import az.pekstudios.platform.ui.component.UpdateFailedLabel
+import az.pekstudios.platform.ui.component.UserPhoto
+import az.pekstudios.platform.ui.component.rememberNotificationBlock
+import az.pekstudios.platform.ui.theme.PekTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -212,7 +212,7 @@ internal fun ResultsHeader(updateFailed: Boolean, isOnline: Boolean, isFiltered:
 
 @Preview
 @Composable
-internal fun HomeHeadersPreview() = PekSeriesTheme {
+internal fun HomeHeadersPreview() = PekTheme {
     Surface {
         Column(modifier = Modifier.padding(16.dp)) {
             HomeHeader("Alex", photoUrl = null, onProfileClick = {}, onNotificationsClick = {})

@@ -10,4 +10,6 @@ dependencies {
     implementation(projects.core.domain)
 
     implementation(libs.androidx.activity.compose)
+
+    testImplementation(projects.core.testing)
 }

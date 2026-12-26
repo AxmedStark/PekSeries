@@ -20,10 +20,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import az.pekstudios.pekseries.core.model.ShowDetails
-import az.pekstudios.pekseries.core.ui.component.PekButton
-import az.pekstudios.pekseries.core.ui.component.PekCard
-import az.pekstudios.pekseries.core.ui.component.Poster
-import az.pekstudios.pekseries.core.ui.component.toUserMessage
+import az.pekstudios.platform.ui.component.PekButton
+import az.pekstudios.platform.ui.component.PekCard
+import az.pekstudios.platform.ui.component.Poster
+import az.pekstudios.platform.ui.component.toUserMessage
 import java.util.Locale
 
 /** Genres, rating, description and poster. */

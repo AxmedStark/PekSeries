@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import az.pekstudios.pekseries.core.model.UserProfile
-import az.pekstudios.pekseries.core.ui.component.UserPhoto
+import az.pekstudios.platform.ui.component.UserPhoto
 
 /** Photo, name and email. */
 @Composable

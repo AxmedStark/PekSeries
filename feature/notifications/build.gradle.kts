@@ -9,4 +9,6 @@ android {
 dependencies {
     implementation(projects.core.database)
     implementation(projects.core.domain)
+
+    testImplementation(projects.core.testing)
 }

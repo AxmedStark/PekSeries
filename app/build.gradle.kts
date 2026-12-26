@@ -34,7 +34,6 @@ android {
 dependencies {
     implementation(projects.core.data)
     implementation(projects.core.domain)
-    implementation(projects.core.ui)
     implementation(projects.core.work)
 
     implementation(projects.feature.auth)
@@ -44,6 +43,8 @@ dependencies {
     implementation(projects.feature.profile)
     implementation(projects.feature.search)
     implementation(projects.feature.watchlist)
+
+    implementation(projects.platform.ui)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

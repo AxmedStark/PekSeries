@@ -38,10 +38,10 @@ import az.pekstudios.pekseries.core.model.Episode
 import az.pekstudios.pekseries.core.model.ShowDetails
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.model.TmdbId
-import az.pekstudios.pekseries.core.ui.component.PekBackButton
-import az.pekstudios.pekseries.core.ui.component.PekErrorView
-import az.pekstudios.pekseries.core.ui.component.UpdateFailedLabel
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.PekBackButton
+import az.pekstudios.platform.ui.component.PekErrorView
+import az.pekstudios.platform.ui.component.UpdateFailedLabel
+import az.pekstudios.platform.ui.theme.PekTheme
 import coil.compose.AsyncImage
 
 @Composable
@@ -159,7 +159,7 @@ private fun FullScreenPoster(url: String?, onClose: () -> Unit) {
 
 @Preview
 @Composable
-internal fun DetailContentPreview() = PekSeriesTheme {
+internal fun DetailContentPreview() = PekTheme {
     DetailContent(
         uiState = DetailUiState(
             details = ShowDetails(

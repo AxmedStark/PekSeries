@@ -101,7 +101,7 @@ Also gitignored: `google-services.json`, `firebase-key.json`, `*.jks`.
 ./gradlew :koverHtmlReportCoverage  # test coverage, opens from build/reports/kover/htmlCoverage
 ./gradlew detekt                    # Kotlin code checks, rules in config/detekt
 ./gradlew spotlessApply             # format the code, rules in .editorconfig
-./gradlew :core:ui:recordRoborazziDebug  # save new pictures of the shared parts
+./gradlew recordRoborazziDebug      # save new pictures of the shared parts
 ./gradlew assembleProdRelease       # minified release build
 ./gradlew bundleProdRelease         # AAB for Play Store
 ```
@@ -277,8 +277,8 @@ module under test only needs `testImplementation(projects.core.testing)`.
 ./gradlew test
 ```
 
-The tests of `:core:ui` also draw its shared parts and compare them with the
-pictures in `core/ui/src/test/pictures`. If one fails, the old and new look are
-side by side in `core/ui/build/outputs/roborazzi` (on CI: in the `test-reports`
-artifact). If the change is wanted, save the new pictures with
-`./gradlew :core:ui:recordRoborazziDebug` and commit them.
+The tests of `:platform:ui` and `:core:ui` also draw their shared parts and
+compare them with the pictures in `src/test/pictures` of the module. If one
+fails, the old and new look are side by side in its `build/outputs/roborazzi`
+(on CI: in the `test-reports` artifact). If the change is wanted, save the new
+pictures with `./gradlew recordRoborazziDebug` and commit them.

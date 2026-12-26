@@ -25,9 +25,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import az.pekstudios.pekseries.core.ui.component.toUserMessage
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
 import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.ui.component.toUserMessage
+import az.pekstudios.platform.ui.theme.PekTheme
 
 @Composable
 fun LoginScreen(loginViewModel: LoginViewModel = hiltViewModel()) {
@@ -93,6 +93,6 @@ private fun GoogleButton(isSubmitting: Boolean, onClick: () -> Unit) {
 
 @Preview
 @Composable
-internal fun LoginContentPreview() = PekSeriesTheme {
+internal fun LoginContentPreview() = PekTheme {
     LoginContent(LoginUiState(error = DataError.Auth.GoogleUnavailable), onSignInClick = {})
 }

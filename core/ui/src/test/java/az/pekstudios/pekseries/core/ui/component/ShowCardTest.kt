@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** What a screen reader says and does with the card. How it looks is in [ComponentPicturesTest]. */
+/** What a screen reader says and does with the card. How it looks is in [ShowCardPictureTest]. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ShowCardTest {

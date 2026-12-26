@@ -5,6 +5,11 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.70] - 2026-12-26
+### Changed
+- **Shared Design:** The theme, the buttons, cards, posters, error views and the notification card move to `pek-platform`, as the module `:platform:ui`. The show card stays in the app. Nothing looks different.
+- **Own Color, Own Words:** Another Pek app can pass its own main color, and say the shared texts in its own words. PekSeries keeps its blue and still talks about shows and episodes.
+
 ## [1.11.69] - 2026-12-26
 ### Changed
 - **Shared Internet Code:** The HTTP client with its cache and retry, the online check and the translation of errors move to `pek-platform`, as the module `:platform:network`. The app itself does not change.

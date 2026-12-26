@@ -15,7 +15,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import az.pekstudios.pekseries.core.model.UserProfile
 import az.pekstudios.pekseries.core.model.WatchStats
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.theme.PekTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -80,6 +80,6 @@ class ProfileContentTest {
     }
 
     private fun show(content: @Composable () -> Unit) = compose.setContent {
-        PekSeriesTheme { Surface { content() } }
+        PekTheme { Surface { content() } }
     }
 }

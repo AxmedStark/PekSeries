@@ -4,4 +4,9 @@
     <string name="tab_search">Search</string>
     <string name="tab_watchlist">Watchlist</string>
     <string name="tab_profile">Profile</string>
+
+    <!-- These replace the general texts of :platform:ui. -->
+    <string name="error_not_found">We couldn\'t find that show.</string>
+    <string name="notifications_off_about">You won\'t hear about new episodes. Tap to turn them on.</string>
+    <string name="battery_restricted_about">New episodes may come late or not at all. Tap, open Battery and allow background use.</string>
 </resources>
