@@ -2,15 +2,21 @@ package az.pekstudios.pekseries.feature.profile
 
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performFirstLinkClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import az.pekstudios.pekseries.core.model.UserProfile
@@ -33,6 +39,12 @@ class ProfileContentTest {
     val compose = createComposeRule()
 
     private val taps = mutableListOf<String>()
+
+    private val browser = object : UriHandler {
+        override fun openUri(uri: String) {
+            taps += uri
+        }
+    }
 
     @Test
     fun `a long name leaves place for the edit button`() {
@@ -58,6 +70,30 @@ class ProfileContentTest {
         compose.onNodeWithText("Privacy policy").performClick()
 
         assertThat(taps).containsExactly("privacy policy")
+    }
+
+    /** TMDB asks for its logo and for exactly this sentence. */
+    @Test
+    fun `the credits name TMDB`() {
+        show(UserProfile())
+
+        compose.onNodeWithText("Credits").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("TMDB").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+            .performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    /** TVmaze asks for a link to its site. */
+    @Test
+    fun `the credits link to TVmaze`() {
+        show {
+            CompositionLocalProvider(LocalUriHandler provides browser) { Credits() }
+        }
+
+        compose.onNodeWithText("TVmaze", substring = true).performFirstLinkClick()
+
+        assertThat(taps).containsExactly("https://www.tvmaze.com")
     }
 
     /**

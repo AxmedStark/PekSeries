@@ -148,6 +148,7 @@ internal fun ProfileContent(
                 StatCard(stats.episodeCount, stringResource(R.string.profile_episodes), modifier = Modifier.weight(1f))
                 StatCard(stats.totalHours, stringResource(R.string.profile_hours), modifier = Modifier.weight(1f))
             }
+            Credits(modifier = Modifier.padding(top = 32.dp))
         }
     }
 }
