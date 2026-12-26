@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.65] - 2026-12-26
+### Added
+- **Open a Show from the Notification History:** A tap on an entry in Notifications opens the details of its show, like a tap on the notification itself. This also works for entries that are already in the list.
+
 ## [1.11.64] - 2026-12-26
 ### Changed
 - **Kotlin 2.5:** Kotlin 2.5.0 and kotlinx.serialization 1.13.0. The newest Hilt (2.61) reads classes only up to Kotlin 2.4, so the build gives Hilt's code generator a newer Kotlin library until Hilt supports 2.5.
