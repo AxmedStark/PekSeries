@@ -1,13 +1,13 @@
 package az.pekstudios.pekseries.core.domain.usecase
 
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.model.WatchStats
 import az.pekstudios.pekseries.core.testing.repository.FakeShowRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeSubscriptionRepository
 import az.pekstudios.pekseries.core.testing.repository.TestData
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Before

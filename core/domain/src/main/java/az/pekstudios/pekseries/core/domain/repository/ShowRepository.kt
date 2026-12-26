@@ -1,11 +1,11 @@
 package az.pekstudios.pekseries.core.domain.repository
 
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.model.Episode
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.ShowDetails
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
+import az.pekstudios.platform.common.PekResult
 
 /**
  * Read-only catalogue data, sourced from TMDB and TVMaze.

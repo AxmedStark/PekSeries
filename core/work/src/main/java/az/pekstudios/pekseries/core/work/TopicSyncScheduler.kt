@@ -9,8 +9,8 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.await
-import az.pekstudios.pekseries.core.domain.di.ApplicationScope
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
+import az.pekstudios.platform.common.ApplicationScope
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

@@ -1,7 +1,5 @@
 package az.pekstudios.pekseries.core.data.repository
 
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.TmdbId
@@ -9,6 +7,8 @@ import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.network.CacheRule
 import az.pekstudios.pekseries.core.network.remote.TvMazeApi
 import az.pekstudios.pekseries.core.network.remote.TvMazeShowDto
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import com.google.android.gms.tasks.TaskCompletionSource
 import com.google.android.gms.tasks.Tasks
 import com.google.common.truth.Truth.assertThat

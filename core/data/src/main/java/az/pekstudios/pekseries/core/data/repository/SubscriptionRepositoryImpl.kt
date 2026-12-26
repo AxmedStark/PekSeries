@@ -5,14 +5,14 @@ import az.pekstudios.pekseries.core.data.mapper.airsAt
 import az.pekstudios.pekseries.core.data.mapper.toShow
 import az.pekstudios.pekseries.core.data.mapper.toUpcomingShow
 import az.pekstudios.pekseries.core.data.runCatchingData
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.TmdbId
 import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.network.remote.TvMazeApi
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
 import com.google.android.gms.tasks.Task
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot

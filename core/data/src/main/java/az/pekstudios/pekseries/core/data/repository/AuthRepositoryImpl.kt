@@ -3,8 +3,8 @@ package az.pekstudios.pekseries.core.data.repository
 import az.pekstudios.pekseries.core.data.DifferentAccountException
 import az.pekstudios.pekseries.core.data.NotSignedInException
 import az.pekstudios.pekseries.core.data.runCatchingData
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
+import az.pekstudios.platform.common.PekResult
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider

@@ -1,7 +1,7 @@
 package az.pekstudios.pekseries.feature.auth
 
 import android.content.Context
-import az.pekstudios.pekseries.core.domain.PekResult
+import az.pekstudios.platform.common.PekResult
 import kotlinx.coroutines.CompletableDeferred
 
 internal class FakeGoogleAccountPicker : GoogleAccountPicker {

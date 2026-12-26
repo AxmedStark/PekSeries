@@ -16,8 +16,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import az.pekstudios.pekseries.core.domain.DataError
 import az.pekstudios.pekseries.core.ui.R
+import az.pekstudios.platform.common.DataError
 
 /** Here and not in the screens, so that every screen describes the same problem the same way. */
 @get:StringRes

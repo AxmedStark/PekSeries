@@ -1,12 +1,12 @@
 package az.pekstudios.pekseries.feature.auth
 
 import android.content.Context
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
 import az.pekstudios.pekseries.core.testing.repository.FakeAuthRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeSubscriptionRepository
 import az.pekstudios.pekseries.core.testing.repository.FakeUserProfileRepository
-import az.pekstudios.pekseries.core.testing.util.MainDispatcherRule
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.testing.MainDispatcherRule
 import com.google.common.truth.Truth.assertThat
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred

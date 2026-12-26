@@ -8,12 +8,12 @@ import az.pekstudios.pekseries.core.data.repository.SubscriptionRepositoryImpl
 import az.pekstudios.pekseries.core.data.repository.TmdbIdBackfill
 import az.pekstudios.pekseries.core.data.repository.UserProfileRepositoryImpl
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
-import az.pekstudios.pekseries.core.domain.repository.NetworkMonitor
 import az.pekstudios.pekseries.core.domain.repository.ShowRepository
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionBackfill
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.domain.repository.TopicSynchronizer
 import az.pekstudios.pekseries.core.domain.repository.UserProfileRepository
+import az.pekstudios.platform.common.NetworkMonitor
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

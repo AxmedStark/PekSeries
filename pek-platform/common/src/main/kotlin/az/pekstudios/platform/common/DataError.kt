@@ -1,19 +1,17 @@
-package az.pekstudios.pekseries.core.domain
+package az.pekstudios.platform.common
 
 /**
  * Why a data operation failed, in terms the UI can act on.
  *
  * The point of enumerating these is that "no results" and "the request failed"
- * are different situations that deserve different screens. The previous
- * repository collapsed every failure into an empty list, so the UI could not
- * tell them apart and simply rendered "nothing found" when the network was down.
+ * are different situations that deserve different screens.
  */
 sealed interface DataError {
 
     /** No connectivity, DNS failure, or timeout. Retrying later may work. */
     data object Network : DataError
 
-    /** HTTP 429. TVMaze enforces this aggressively when requests are not batched. */
+    /** HTTP 429: too many requests in a short time. */
     data object RateLimited : DataError
 
     /** The server answered, but the thing asked for does not exist. */

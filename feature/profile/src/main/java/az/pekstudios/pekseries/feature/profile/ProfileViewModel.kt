@@ -2,16 +2,16 @@ package az.pekstudios.pekseries.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
-import az.pekstudios.pekseries.core.domain.getOrDefault
-import az.pekstudios.pekseries.core.domain.getOrNull
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.domain.repository.UserProfileRepository
 import az.pekstudios.pekseries.core.domain.usecase.GetWatchStatsUseCase
 import az.pekstudios.pekseries.core.model.UserProfile
 import az.pekstudios.pekseries.core.model.WatchStats
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.getOrDefault
+import az.pekstudios.platform.common.getOrNull
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

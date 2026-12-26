@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.testing.util
+package az.pekstudios.platform.testing
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.TestDispatcher

@@ -2,13 +2,13 @@ package az.pekstudios.pekseries.feature.watchlist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import az.pekstudios.pekseries.core.domain.DataError
-import az.pekstudios.pekseries.core.domain.PekResult
-import az.pekstudios.pekseries.core.domain.getOrDefault
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
-import az.pekstudios.pekseries.core.domain.repository.NetworkMonitor
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.model.Show
+import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.common.NetworkMonitor
+import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.getOrDefault
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async

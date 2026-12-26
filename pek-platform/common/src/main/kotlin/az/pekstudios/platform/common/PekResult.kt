@@ -1,4 +1,4 @@
-package az.pekstudios.pekseries.core.domain
+package az.pekstudios.platform.common
 
 /**
  * The outcome of a data operation: either a value, or a typed reason it failed.

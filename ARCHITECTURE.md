@@ -65,14 +65,16 @@ graph TD
 |---|---|
 | `:app` | Shell only: `Application`, `MainActivity`, navigation graph. Supplies the Hilt bindings that satisfy the domain interfaces. |
 | `:core:model` | Plain data classes. No Android, no framework: a plain Kotlin module, like `:core:domain` and `:core:testing`. |
-| `:core:domain` | Repository **interfaces**, use cases, `PekResult`, `DataError`, validation. The contract layer. |
+| `:core:domain` | Repository **interfaces**, use cases, validation. The contract layer. |
 | `:core:data` | Implementations of those interfaces. The only module that knows about Retrofit and Firestore together. |
 | `:core:network` | Retrofit service definitions, wire DTOs and the HTTP client: cache, time limit, retry. Nothing else. |
 | `:core:database` | Room database, entities, DAOs. |
 | `:core:datastore` | Typed user preferences over DataStore. |
 | `:core:ui` | The one theme (always dark: colors, text styles, window, system bars) plus shared Composables: `ShowCard`, `Poster`, `UserPhoto`, `PekButton`, `PekOutlinedButton`, `PekLoadingView`, `PekErrorView`, `PekEmptyView`. Each has a preview, and picture tests notice when one looks different. |
 | `:core:work` | FCM service, the background sync of its topics and the deep-link contract. |
-| `:core:testing` | Fakes, test data and `MainDispatcherRule`, shared by every test. |
+| `:core:testing` | Fakes and test data, shared by every test. |
+| `:platform:common` | `PekResult`, `DataError` and the online check: what every layer of every Pek app needs. Plain Kotlin, in `pek-platform/common`. |
+| `:platform:testing` | The test libraries, `MainDispatcherRule` and `FakeNetworkMonitor`, in `pek-platform/testing`. |
 | `:benchmark` | Measures the installed app from the outside and records its baseline profile. Ships nothing. |
 | `:feature:*` | One screen each: Composable + ViewModel. Depends on `:core:domain`, never on `:core:data`. |
 
@@ -132,8 +134,8 @@ requests are not batched.
 ## Build logic
 
 `pek-platform` holds what other Pek apps can use too, so nothing in it may know
-about shows or PekSeries. For now that is the build setup: the convention plugins
-in `build-logic` and the library versions in `gradle/libs.versions.toml`.
+about shows or PekSeries: the `:platform:*` modules, the convention plugins in
+`build-logic` and the library versions in `gradle/libs.versions.toml`.
 
 The plugins mean that a module build file states only what is genuinely specific
 to it:
@@ -290,8 +292,8 @@ waits for the server's chain, because the saved answer on it may be out of date.
 
 ## Testing
 
-`:core:testing` holds the fakes and `MainDispatcherRule`, so a module under test
-declares one dependency:
+`:core:testing` holds the fakes and brings the test tools of `:platform:testing`,
+so a module under test declares one dependency:
 
 ```kotlin
 testImplementation(projects.core.testing)
@@ -303,7 +305,8 @@ stubbing DSL in every test.
 
 | Layer | What is covered |
 |---|---|
-| `:core:domain` | `PekResult` algebra, validation rules, watch-stats use case |
+| `:platform:common` | `PekResult` algebra |
+| `:core:domain` | Validation rules, watch-stats use case |
 | `:core:data` | Exception → `DataError` mapping, DTO → domain mappers |
 | `:core:database` | DAO behaviour and Flow emissions (Robolectric) |
 | `:core:ui` | Theme colors, error texts, and the look of every shared Composable except the spinner (Roborazzi pictures) |

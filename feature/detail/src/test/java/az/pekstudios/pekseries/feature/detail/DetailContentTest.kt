@@ -17,8 +17,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
-import az.pekstudios.pekseries.core.domain.DataError
 import az.pekstudios.pekseries.core.testing.repository.TestData
+import az.pekstudios.platform.common.DataError
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test

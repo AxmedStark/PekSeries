@@ -2,7 +2,7 @@ package az.pekstudios.pekseries.core.ui.component
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import az.pekstudios.pekseries.core.domain.DataError
+import az.pekstudios.platform.common.DataError
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 import org.junit.runner.RunWith

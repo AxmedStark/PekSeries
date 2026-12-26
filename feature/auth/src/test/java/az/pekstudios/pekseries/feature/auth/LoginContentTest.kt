@@ -4,7 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import az.pekstudios.pekseries.core.domain.DataError
+import az.pekstudios.platform.common.DataError
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
