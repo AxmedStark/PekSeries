@@ -5,6 +5,13 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.74] - 2026-12-27
+### Added
+- **Usage Statistics:** The app counts opened screens, sign-ins, added and removed shows, and taps on notifications, in Firebase Analytics. It never sends a name, an email address, a search text or which show it was. Only the version for Google Play sends them, test builds send nothing.
+
+### Changed
+- **No Advertising ID:** The analytics library asked for the advertising ID of the phone. The app has no ads, so it no longer asks for it.
+
 ## [1.11.73] - 2026-12-27
 ### Changed
 - **New Name of the Repository:** The repository is now called `PekSeries` instead of `PekSeries-Android-App`. Old links lead to the new address. The app itself does not change.

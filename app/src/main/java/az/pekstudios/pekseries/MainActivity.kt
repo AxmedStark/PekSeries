@@ -9,6 +9,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import az.pekstudios.pekseries.core.domain.analytics.Analytics
+import az.pekstudios.pekseries.core.domain.analytics.AnalyticsEvent
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.work.PekDeepLink
 import az.pekstudios.platform.ui.theme.PekTheme
@@ -18,9 +20,13 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var analytics: Analytics
 
     private val pendingShowId = MutableStateFlow<ShowId?>(null)
 
@@ -32,6 +38,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         pendingShowId.value = intent.extractShowId()
+        // Android creates the activity again after a rotation, with the same intent.
+        if (savedInstanceState == null) reportNotificationTap(intent)
 
         requestNotificationPermissionIfNeeded()
         logFcmTokenInDebug()
@@ -43,6 +51,7 @@ class MainActivity : ComponentActivity() {
                 PekSeriesApp(
                     pendingShowId = showIds,
                     onShowIdHandled = { pendingShowId.value = null },
+                    onScreenOpened = { analytics.report(AnalyticsEvent.ScreenOpened(it)) },
                 )
             }
         }
@@ -57,6 +66,11 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         intent.extractShowId()?.let { pendingShowId.value = it }
+        reportNotificationTap(intent)
+    }
+
+    private fun reportNotificationTap(intent: Intent) {
+        if (PekDeepLink.isNotificationTap(intent)) analytics.report(AnalyticsEvent.NotificationOpened)
     }
 
     /**

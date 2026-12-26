@@ -13,6 +13,7 @@ plugins {
 android {
     namespace = "az.pekstudios.pekseries"
     defaultConfig.applicationId = "az.pekstudios.pekseries"
+    defaultConfig.manifestPlaceholders["sendsAnalytics"] = "false"
 
     // With the merged manifest, so that a test can check it.
     testOptions.unitTests.isIncludeAndroidResources = true
@@ -28,6 +29,14 @@ android {
                     .getOrElse(false)
             }
         }
+    }
+}
+
+androidComponents {
+    // Only the build for Google Play. The others have the same application id, so
+    // Firebase could not tell their events from the real ones.
+    onVariants(selector().withName("prodRelease")) { variant ->
+        variant.manifestPlaceholders.put("sendsAnalytics", "true")
     }
 }
 
@@ -54,8 +63,6 @@ dependencies {
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.material.icons.extended)
 
-    // Collects by itself, no code calls it. It also adds the steps before a crash to the crash report.
-    implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.messaging)
 
@@ -63,8 +70,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.timber)
 
-    testImplementation(libs.junit)
+    testImplementation(projects.core.testing)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.robolectric)
-    testImplementation(libs.truth)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

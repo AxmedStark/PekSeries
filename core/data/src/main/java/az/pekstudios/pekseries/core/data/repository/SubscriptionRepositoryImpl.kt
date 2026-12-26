@@ -3,6 +3,8 @@ package az.pekstudios.pekseries.core.data.repository
 import az.pekstudios.pekseries.core.data.mapper.airsAt
 import az.pekstudios.pekseries.core.data.mapper.toShow
 import az.pekstudios.pekseries.core.data.mapper.toUpcomingShow
+import az.pekstudios.pekseries.core.domain.analytics.Analytics
+import az.pekstudios.pekseries.core.domain.analytics.AnalyticsEvent
 import az.pekstudios.pekseries.core.domain.repository.LoadFrom
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionRepository
 import az.pekstudios.pekseries.core.model.Show
@@ -41,6 +43,7 @@ class SubscriptionRepositoryImpl @Inject constructor(
     private val firestore: FirebaseFirestore,
     private val auth: FirebaseAuth,
     private val messaging: FirebaseMessaging,
+    private val analytics: Analytics,
 ) : SubscriptionRepository {
 
     private val _changes =
@@ -113,17 +116,24 @@ class SubscriptionRepositoryImpl @Inject constructor(
 
             if (subscribed) {
                 if (!isSubscribed) {
-                    document.set(
+                    val request = document.set(
                         mapOf(
                             "showId" to tvMazeId.value,
                             TMDB_ID to tmdbId.value,
                             "addedAt" to System.currentTimeMillis(),
                         ),
-                    ).announceAndAwait()
+                    )
+                    // Not after the server answers, because offline that is much later.
+                    analytics.report(AnalyticsEvent.ShowAdded)
+                    request.announceAndAwait()
                 }
                 messaging.subscribeToTopic(topicFor(tvMazeId)).await()
             } else {
-                if (isSubscribed) document.delete().announceAndAwait()
+                if (isSubscribed) {
+                    val request = document.delete()
+                    analytics.report(AnalyticsEvent.ShowRemoved)
+                    request.announceAndAwait()
+                }
                 messaging.unsubscribeFromTopic(topicFor(tvMazeId)).await()
             }
         }

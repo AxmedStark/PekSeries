@@ -1,5 +1,7 @@
 package az.pekstudios.pekseries.core.data.repository
 
+import az.pekstudios.pekseries.core.domain.analytics.Analytics
+import az.pekstudios.pekseries.core.domain.analytics.AnalyticsEvent
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
 import az.pekstudios.platform.common.PekResult
 import az.pekstudios.platform.network.DifferentAccountException
@@ -20,7 +22,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class AuthRepositoryImpl @Inject constructor(private val auth: FirebaseAuth) : AuthRepository {
+class AuthRepositoryImpl @Inject constructor(private val auth: FirebaseAuth, private val analytics: Analytics) :
+    AuthRepository {
 
     override val userId: Flow<String?> = callbackFlow {
         val listener = FirebaseAuth.AuthStateListener { trySend(it.currentUser?.uid) }
@@ -36,6 +39,7 @@ class AuthRepositoryImpl @Inject constructor(private val auth: FirebaseAuth) : A
 
     override suspend fun signInWithGoogle(idToken: String): PekResult<Unit> = runCatchingData("signInWithGoogle") {
         auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
+        analytics.report(AnalyticsEvent.SignedIn)
     }
 
     override suspend fun signOut() {

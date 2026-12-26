@@ -19,6 +19,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import az.pekstudios.pekseries.core.domain.analytics.AppScreen
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.feature.auth.DeleteAccountDialog
 import az.pekstudios.pekseries.feature.auth.DeleteAccountViewModel
@@ -31,7 +32,7 @@ import az.pekstudios.pekseries.feature.watchlist.WatchListScreen
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
-fun PekSeriesApp(pendingShowId: StateFlow<ShowId?>, onShowIdHandled: () -> Unit) {
+fun PekSeriesApp(pendingShowId: StateFlow<ShowId?>, onShowIdHandled: () -> Unit, onScreenOpened: (AppScreen) -> Unit) {
     val loginViewModel: LoginViewModel = hiltViewModel()
     val deleteAccountViewModel: DeleteAccountViewModel = hiltViewModel()
     val isLoggedIn by loginViewModel.isUserLoggedIn.collectAsStateWithLifecycle()
@@ -52,11 +53,13 @@ fun PekSeriesApp(pendingShowId: StateFlow<ShowId?>, onShowIdHandled: () -> Unit)
         NavHost(navController = navController, startDestination = MainRoute) {
             pekSeriesScreens(
                 navController,
+                onScreenOpened = onScreenOpened,
                 onLogout = loginViewModel::logout,
                 onDeleteAccount = deleteAccountViewModel::open,
             )
         }
     } else {
+        OpenedScreen(AppScreen.SignIn, onScreenOpened)
         LoginScreen(loginViewModel = loginViewModel)
     }
 
@@ -66,14 +69,19 @@ fun PekSeriesApp(pendingShowId: StateFlow<ShowId?>, onShowIdHandled: () -> Unit)
 /** Index of the Profile entry in the bottom navigation bar. */
 private const val PROFILE_TAB_INDEX = 3
 
+/** In the order of the bottom navigation bar. */
+private val tabScreens = listOf(AppScreen.Home, AppScreen.Search, AppScreen.Watchlist, AppScreen.Profile)
+
 @Composable
 fun PekSeriesMainContent(
+    onScreenOpened: (AppScreen) -> Unit,
     onLogout: () -> Unit,
     onDeleteAccount: () -> Unit,
     onNavigateToDetail: (ShowId) -> Unit,
     onNavigateToNotifications: () -> Unit,
 ) {
     var selectedScreen by rememberSaveable { mutableIntStateOf(0) }
+    OpenedScreen(tabScreens[selectedScreen], onScreenOpened)
 
     BackHandler(enabled = selectedScreen != 0) {
         selectedScreen = 0

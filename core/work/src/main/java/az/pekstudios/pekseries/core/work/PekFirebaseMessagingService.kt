@@ -89,6 +89,7 @@ class PekFirebaseMessagingService : FirebaseMessagingService() {
     private fun deepLinkIntent(showId: TvMazeId): PendingIntent {
         val intent = Intent(Intent.ACTION_VIEW, PekDeepLink.showUri(showId).toUri()).apply {
             setPackage(packageName)
+            putExtra(PekDeepLink.EXTRA_FROM_NOTIFICATION, true)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
 

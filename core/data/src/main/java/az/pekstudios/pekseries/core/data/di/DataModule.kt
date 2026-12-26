@@ -1,11 +1,13 @@
 package az.pekstudios.pekseries.core.data.di
 
+import az.pekstudios.pekseries.core.data.analytics.FirebaseEventReporter
 import az.pekstudios.pekseries.core.data.repository.AuthRepositoryImpl
 import az.pekstudios.pekseries.core.data.repository.FcmTopicSynchronizer
 import az.pekstudios.pekseries.core.data.repository.ShowRepositoryImpl
 import az.pekstudios.pekseries.core.data.repository.SubscriptionRepositoryImpl
 import az.pekstudios.pekseries.core.data.repository.TmdbIdBackfill
 import az.pekstudios.pekseries.core.data.repository.UserProfileRepositoryImpl
+import az.pekstudios.pekseries.core.domain.analytics.Analytics
 import az.pekstudios.pekseries.core.domain.repository.AuthRepository
 import az.pekstudios.pekseries.core.domain.repository.ShowRepository
 import az.pekstudios.pekseries.core.domain.repository.SubscriptionBackfill
@@ -21,6 +23,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 interface DataModule {
+
+    @Binds
+    @Singleton
+    fun bindAnalytics(impl: FirebaseEventReporter): Analytics
 
     @Binds
     @Singleton
