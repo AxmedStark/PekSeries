@@ -152,7 +152,10 @@ requests are not batched.
 
 `pek-platform` holds what other Pek apps can use too, so nothing in it may know
 about shows or PekSeries: the `:platform:*` modules, the convention plugins in
-`build-logic` and the library versions in `gradle/libs.versions.toml`.
+`build-logic`, the library versions in `gradle/libs.versions.toml`, the detekt
+rules in `config` and the steps that prepare a PR check in `.github/actions`.
+The root project applies `pek.checks`: format, detekt and test coverage of the
+whole repo.
 
 The plugins mean that a module build file states only what is genuinely specific
 to it:

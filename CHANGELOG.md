@@ -5,6 +5,13 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.71] - 2026-12-26
+### Changed
+- **Shared Checks:** The setup of the format check, detekt and test coverage moves to `pek-platform`, as the plugin `pek.checks`, together with the detekt rules and the steps that prepare a check on GitHub. The app only says how much of its code the tests must cover, in `gradle.properties`.
+
+### Fixed
+- **Other Copies Left Alone:** The format check no longer looks into folders that tools keep for themselves, such as a second copy of the project.
+
 ## [1.11.70] - 2026-12-26
 ### Changed
 - **Shared Design:** The theme, the buttons, cards, posters, error views and the notification card move to `pek-platform`, as the module `:platform:ui`. The show card stays in the app. Nothing looks different.
