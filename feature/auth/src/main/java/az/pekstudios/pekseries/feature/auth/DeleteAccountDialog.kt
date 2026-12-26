@@ -17,9 +17,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import az.pekstudios.pekseries.core.ui.component.toUserMessage
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
 import az.pekstudios.platform.common.DataError
+import az.pekstudios.platform.ui.component.toUserMessage
+import az.pekstudios.platform.ui.theme.PekTheme
 
 @Composable
 fun DeleteAccountDialog(viewModel: DeleteAccountViewModel) {
@@ -69,7 +69,7 @@ internal fun DeleteAccountDialogContent(uiState: DeleteAccountUiState, onDelete:
 
 @Preview
 @Composable
-internal fun DeleteAccountDialogPreview() = PekSeriesTheme {
+internal fun DeleteAccountDialogPreview() = PekTheme {
     DeleteAccountDialogContent(
         DeleteAccountUiState(isOpen = true, error = DataError.Auth.DifferentAccount),
         onDelete = {},

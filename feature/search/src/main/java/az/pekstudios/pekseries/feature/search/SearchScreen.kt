@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.pekstudios.pekseries.core.model.ShowId
-import az.pekstudios.pekseries.core.ui.component.PekEmptyView
-import az.pekstudios.pekseries.core.ui.component.PekErrorView
-import az.pekstudios.pekseries.core.ui.component.PekLoadingView
 import az.pekstudios.pekseries.core.ui.component.ShowCard
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.PekEmptyView
+import az.pekstudios.platform.ui.component.PekErrorView
+import az.pekstudios.platform.ui.component.PekLoadingView
+import az.pekstudios.platform.ui.theme.PekTheme
 
 @Composable
 fun SearchScreen(searchViewModel: SearchViewModel = hiltViewModel(), onNavigateToDetail: (ShowId) -> Unit = {}) {
@@ -103,7 +103,7 @@ internal fun SearchField(query: String, onQueryChange: (String) -> Unit, modifie
 
 @Preview
 @Composable
-internal fun SearchFieldPreview() = PekSeriesTheme {
+internal fun SearchFieldPreview() = PekTheme {
     Surface {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SearchField(query = "", onQueryChange = {})

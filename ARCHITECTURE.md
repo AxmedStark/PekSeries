@@ -31,12 +31,20 @@ graph TD
     ui[":core:ui"]
     work[":core:work"]
 
+    subgraph platform["pek-platform: for every Pek app"]
+        pcommon[":platform:common"]
+        pnetwork[":platform:network"]
+        pui[":platform:ui"]
+    end
+
     app --> features
     app --> data
     app --> work
+    app --> pui
 
     features --> domain
     features --> ui
+    features --> pui
     notifications --> database
 
     data --> domain
@@ -46,16 +54,23 @@ graph TD
     database --> domain
 
     domain --> model
-    ui --> domain
+    domain --> pcommon
+    network --> pnetwork
+    data --> pnetwork
+    pnetwork --> pcommon
+    pui --> pcommon
+    ui --> model
+    ui --> pui
     work --> domain
-    work --> ui
     work --> database
 
     classDef feature fill:#2d4a3e,stroke:#4a7a63,color:#fff
     classDef core fill:#2b3a52,stroke:#4a6591,color:#fff
+    classDef platform fill:#46304f,stroke:#7d5a8c,color:#fff
     classDef app fill:#4a3a2b,stroke:#8a6a4a,color:#fff
     class auth,home,search,watchlist,detail,profile,notifications feature
     class domain,data,network,database,datastore,model,ui,work core
+    class pcommon,pnetwork,pui platform
     class app app
 ```
 
@@ -70,11 +85,12 @@ graph TD
 | `:core:network` | Retrofit service definitions and wire DTOs. Nothing else. |
 | `:core:database` | Room database, entities, DAOs. |
 | `:core:datastore` | Typed user preferences over DataStore. |
-| `:core:ui` | The one theme (always dark: colors, text styles, window, system bars) plus shared Composables: `ShowCard`, `Poster`, `UserPhoto`, `PekButton`, `PekOutlinedButton`, `PekLoadingView`, `PekErrorView`, `PekEmptyView`. Each has a preview, and picture tests notice when one looks different. |
+| `:core:ui` | Shared Composables about shows: `ShowCard`. Everything else a screen is built from comes from `:platform:ui`. |
 | `:core:work` | FCM service, the background sync of its topics and the deep-link contract. |
 | `:core:testing` | Fakes and test data, shared by every test. |
 | `:platform:common` | `PekResult`, `DataError` and the online check: what every layer of every Pek app needs. Plain Kotlin, in `pek-platform/common`. |
 | `:platform:network` | The HTTP client (cache, time limit, retry), the translation of exceptions into `DataError`, and the online check, in `pek-platform/network`. |
+| `:platform:ui` | The one theme (always dark: colors, text styles, window, system bars) plus shared Composables: `PekCard`, `Poster`, `UserPhoto`, `PekButton`, `PekOutlinedButton`, `PekLoadingView`, `PekErrorView`, `PekEmptyView`, `NotificationBlockCard`. Each has a preview, and picture tests notice when one looks different. In `pek-platform/ui`. |
 | `:platform:testing` | The test libraries, `MainDispatcherRule` and `FakeNetworkMonitor`, in `pek-platform/testing`. |
 | `:benchmark` | Measures the installed app from the outside and records its baseline profile. Ships nothing. |
 | `:feature:*` | One screen each: Composable + ViewModel. Depends on `:core:domain`, never on `:core:data`. |
@@ -123,7 +139,7 @@ sealed interface PekResult<out T> {
 thrown exceptions into typed failures and **rethrows `CancellationException`**.
 
 Each screen maps the result into an explicit UI state — `Loading` / `Success` /
-`Empty` / `Error` — and `DataError.toUserMessage()` in `:core:ui` is the single
+`Empty` / `Error` — and `DataError.toUserMessage()` in `:platform:ui` is the single
 place that turns an error into user-facing copy.
 
 An `Unknown` failure is logged as an error, so release builds report it to
@@ -311,7 +327,8 @@ stubbing DSL in every test.
 | `:platform:network` | Exception → `DataError` mapping, cache and retry of the HTTP client, online check |
 | `:core:data` | Repositories, DTO → domain mappers |
 | `:core:database` | DAO behaviour and Flow emissions (Robolectric) |
-| `:core:ui` | Theme colors, error texts, and the look of every shared Composable except the spinner (Roborazzi pictures) |
+| `:platform:ui` | Theme colors, error texts, and the look of every shared Composable except the spinner (Roborazzi pictures) |
+| `:core:ui` | The look of the show card, and what a screen reader says about it |
 | `:core:datastore` | Preference round-trips and clearing semantics |
 | `:feature:*` | ViewModel state transitions, including every failure path |
 

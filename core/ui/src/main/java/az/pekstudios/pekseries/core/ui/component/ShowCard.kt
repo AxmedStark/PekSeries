@@ -16,6 +16,9 @@ import androidx.compose.ui.unit.dp
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.TvMazeId
 import az.pekstudios.pekseries.core.ui.R
+import az.pekstudios.platform.ui.component.PekCard
+import az.pekstudios.platform.ui.component.Poster
+import az.pekstudios.platform.ui.component.PreviewScreen
 import java.util.Locale
 
 /** One show in a list, with its premiere date and rating if they are known. */

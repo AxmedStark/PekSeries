@@ -31,14 +31,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.pekstudios.pekseries.core.database.NotificationEntity
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.model.TvMazeId
-import az.pekstudios.pekseries.core.ui.component.IconTile
-import az.pekstudios.pekseries.core.ui.component.NotificationBlock
-import az.pekstudios.pekseries.core.ui.component.NotificationBlockCard
-import az.pekstudios.pekseries.core.ui.component.PekBackButton
-import az.pekstudios.pekseries.core.ui.component.PekCard
-import az.pekstudios.pekseries.core.ui.component.PekEmptyView
-import az.pekstudios.pekseries.core.ui.component.rememberNotificationBlock
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.IconTile
+import az.pekstudios.platform.ui.component.NotificationBlock
+import az.pekstudios.platform.ui.component.NotificationBlockCard
+import az.pekstudios.platform.ui.component.PekBackButton
+import az.pekstudios.platform.ui.component.PekCard
+import az.pekstudios.platform.ui.component.PekEmptyView
+import az.pekstudios.platform.ui.component.rememberNotificationBlock
+import az.pekstudios.platform.ui.theme.PekTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -137,7 +137,7 @@ private fun NotificationItem(notification: NotificationEntity, onShowClick: (Sho
 
 @Preview
 @Composable
-internal fun NotificationsContentPreview() = PekSeriesTheme {
+internal fun NotificationsContentPreview() = PekTheme {
     NotificationsContent(
         notifications = listOf(
             NotificationEntity(

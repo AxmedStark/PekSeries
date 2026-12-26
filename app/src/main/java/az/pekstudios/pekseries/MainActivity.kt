@@ -10,9 +10,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import az.pekstudios.pekseries.core.model.ShowId
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
-import az.pekstudios.pekseries.core.ui.theme.drawBehindSystemBars
 import az.pekstudios.pekseries.core.work.PekDeepLink
+import az.pekstudios.platform.ui.theme.PekTheme
+import az.pekstudios.platform.ui.theme.drawBehindSystemBars
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
         drawBehindSystemBars()
         val showIds = pendingShowId.asStateFlow()
         setContent {
-            PekSeriesTheme {
+            PekTheme {
                 PekSeriesApp(
                     pendingShowId = showIds,
                     onShowIdHandled = { pendingShowId.value = null },

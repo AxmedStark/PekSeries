@@ -36,9 +36,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import az.pekstudios.pekseries.core.model.UserProfile
 import az.pekstudios.pekseries.core.model.WatchStats
-import az.pekstudios.pekseries.core.ui.component.PekOutlinedButton
-import az.pekstudios.pekseries.core.ui.component.toUserMessage
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.PekOutlinedButton
+import az.pekstudios.platform.ui.component.toUserMessage
+import az.pekstudios.platform.ui.theme.PekTheme
 
 @Composable
 fun ProfileScreen(onLogout: () -> Unit, onDeleteAccount: () -> Unit, viewModel: ProfileViewModel = hiltViewModel()) {
@@ -180,7 +180,7 @@ private fun AccountButtons(onLogout: () -> Unit, onDeleteAccount: () -> Unit, mo
 
 @Preview
 @Composable
-internal fun ProfileContentPreview() = PekSeriesTheme {
+internal fun ProfileContentPreview() = PekTheme {
     ProfileContent(
         profile = UserProfile(displayName = "Jane Doe", email = "jane@example.com", hasCustomPhoto = true),
         stats = WatchStats(seriesCount = 12, episodeCount = 340, totalMinutes = 15_000),

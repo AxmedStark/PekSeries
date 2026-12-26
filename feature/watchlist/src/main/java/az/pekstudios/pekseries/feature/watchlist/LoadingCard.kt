@@ -23,8 +23,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import az.pekstudios.pekseries.core.ui.component.PekCard
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.PekCard
+import az.pekstudios.platform.ui.theme.PekTheme
 
 /** Keeps the place of a show card until the list is there. */
 @Composable
@@ -70,4 +70,4 @@ private fun Modifier.shimmer(): Modifier {
 
 @Preview
 @Composable
-internal fun LoadingCardPreview() = PekSeriesTheme { Surface { LoadingCard() } }
+internal fun LoadingCardPreview() = PekTheme { Surface { LoadingCard() } }

@@ -33,13 +33,13 @@ import az.pekstudios.pekseries.core.model.NextEpisode
 import az.pekstudios.pekseries.core.model.Show
 import az.pekstudios.pekseries.core.model.ShowId
 import az.pekstudios.pekseries.core.model.TvMazeId
-import az.pekstudios.pekseries.core.ui.component.PekCard
-import az.pekstudios.pekseries.core.ui.component.PekEmptyView
-import az.pekstudios.pekseries.core.ui.component.PekErrorView
-import az.pekstudios.pekseries.core.ui.component.Poster
 import az.pekstudios.pekseries.core.ui.component.ShowCard
-import az.pekstudios.pekseries.core.ui.component.UpdateFailedLabel
-import az.pekstudios.pekseries.core.ui.theme.PekSeriesTheme
+import az.pekstudios.platform.ui.component.PekCard
+import az.pekstudios.platform.ui.component.PekEmptyView
+import az.pekstudios.platform.ui.component.PekErrorView
+import az.pekstudios.platform.ui.component.Poster
+import az.pekstudios.platform.ui.component.UpdateFailedLabel
+import az.pekstudios.platform.ui.theme.PekTheme
 import kotlinx.coroutines.launch
 
 @Composable
@@ -169,7 +169,7 @@ private const val LOADING_CARDS = 6
 
 @Preview
 @Composable
-internal fun WatchlistContentPreview() = PekSeriesTheme {
+internal fun WatchlistContentPreview() = PekTheme {
     val show = Show(
         id = TvMazeId("1"),
         title = "Severance",
