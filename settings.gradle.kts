@@ -1,4 +1,7 @@
 pluginManagement {
+    require(file("pek-platform/build-logic").exists()) {
+        "The shared code is missing. Run this once: git submodule update --init"
+    }
     includeBuild("pek-platform/build-logic")
 
     repositories {
@@ -52,7 +55,7 @@ include(":core:testing")
 include(":core:ui")
 include(":core:work")
 
-// Shared with other Pek apps
+// Shared with other Pek apps, from the repository pek-platform
 apply(from = "pek-platform/modules.settings.gradle.kts")
 
 // Features

@@ -3,6 +3,15 @@ version: 2
 # Weekly, in few pull requests: small updates arrive grouped, every major update
 # comes alone so it can be reviewed or closed on its own.
 updates:
+  # The shared code. Library versions are in its repository, which has its own Dependabot.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+
+  # What is left here: Gradle itself and the plugin in settings.gradle.kts.
   - package-ecosystem: gradle
     directory: /
     schedule:
@@ -12,26 +21,6 @@ updates:
       default-days: 7
     commit-message:
       prefix: deps
-    groups:
-      # These have to match each other, so they move together, majors included.
-      build-tools:
-        patterns:
-          - org.jetbrains.kotlin*
-          - com.google.devtools.ksp*
-          - com.android.*
-          - com.google.dagger*
-      # Navigation pulls in a newer Compose, so check the screens for all of them.
-      compose:
-        patterns:
-          - androidx.compose*
-          - androidx.navigation*
-          - androidx.hilt*
-      libraries:
-        patterns:
-          - "*"
-        update-types:
-          - minor
-          - patch
 
   - package-ecosystem: npm
     directory: /functions
@@ -50,10 +39,7 @@ updates:
           - patch
 
   - package-ecosystem: github-actions
-    # "/" only covers the workflows, not the shared actions.
-    directories:
-      - /
-      - /pek-platform/.github/actions/*
+    directory: /
     schedule:
       interval: weekly
     cooldown:
