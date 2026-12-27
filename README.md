@@ -83,7 +83,7 @@ VERSION_BUILD=61
 ```
 
 `versionCode = MAJOR*100_000_000 + MINOR*100_000 + PATCH*1_000 + BUILD`, which
-is monotonic and readable. CI bumps `VERSION_BUILD`; the rest are bumped by hand
+is monotonic and readable. CI takes `VERSION_BUILD` (1 to 999) from the tag; the rest are bumped by hand
 when cutting a release. Every change is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Secrets
@@ -133,8 +133,8 @@ Four GitHub Actions workflows:
 | Workflow | Trigger | What it does |
 |---|---|---|
 | [`pr.yml`](.github/workflows/pr.yml) | PR / push to `main` | three jobs at the same time: all unit tests with coverage, `devDebug` with lint, and `prodRelease` to prove R8 has not broken Gson/Room reflection. `Build, test and lint` passes when all three did |
-| [`release.yml`](.github/workflows/release.yml) | tag `v*`, or manual | check the commit, build a **signed** `bundleProdRelease`, verify the signature, wait for approval, upload to Google Play |
-| [`qa.yml`](.github/workflows/qa.yml) | tag `qa-*` | build `devDebug` and `prodDebug` and send both to the testers |
+| [`release.yml`](.github/workflows/release.yml) | tag `rel-*`, or manual | check the commit, build a **signed** `bundleProdRelease`, verify the signature, wait for approval, upload to Google Play |
+| [`qa.yml`](.github/workflows/qa.yml) | tag `test-*` | build `devDebug` and `prodDebug` and send both to the testers |
 | [`deploy-firebase.yml`](.github/workflows/deploy-firebase.yml) | change in `functions/`, `firestore.rules` or `firebase.json` on `main`, or manual | test the push job, wait for approval, deploy it and the Firestore rules |
 
 Secrets are exported as environment variables rather than written to disk —
@@ -160,15 +160,16 @@ Settings → Secrets and variables → Actions.
 
 ### Test builds for QA
 
-Push a tag that begins with `qa-`, on any commit, also before the merge:
+Push a tag `test-<version>.<build number>`, on any commit, also before the merge:
 
 ```bash
-git tag qa-1.11.79 && git push origin qa-1.11.79
+git tag test-1.11.83.1 && git push origin test-1.11.83.1
 ```
 
 About ten minutes later the testers get `devDebug` and `prodDebug` in Firebase App
-Tester, with the tag and the changes of this version. For the next build of the
-same version add a number: `qa-1.11.79-2`. A `qa-` tag never reaches Google Play.
+Tester, with the tag and the changes of this version. Raise the last number for the next
+build: `test-1.11.83.2`. The version must match `version.properties`. A `test-` tag
+never reaches Google Play.
 
 Both can be installed at the same time. The one with the DEV badge on the icon is
 `devDebug`, which also has Chucker.
@@ -182,7 +183,7 @@ Set up once:
 bash .github/scripts/setup-qa-build.sh <project-id> <tester email>
 ```
 
-3. Settings → Environments → New environment, named `qa`. Add the two variables that the script prints.
+3. Settings → Environments → New environment, named `qa`, open only to tags `test-*`. Add the two variables that the script prints.
 4. Add the debug key that Firebase already knows, so that Google sign-in works in the test builds:
 
 ```bash
@@ -204,7 +205,7 @@ A release without this approval rule is refused.
 2. Tag and push:
 
 ```bash
-git tag v1.11.1 && git push origin v1.11.1
+git tag rel-1.11.83.1 && git push origin rel-1.11.83.1
 ```
 
 3. Wait for the build, then open the run on GitHub and approve the upload.
@@ -213,9 +214,10 @@ The release is refused if the commit is not on `main`, CI has not passed on it,
 the tag does not match `version.properties`, or `CHANGELOG.md` has no entry for
 the version. The rules are in `.github/scripts/check-release.sh`.
 
-`VERSION_BUILD` is stamped from the workflow run number, so every upload gets a
-strictly increasing `versionCode`. A tag goes to the **internal** track; run the
-workflow by hand to choose another. Production goes to 10% of users first unless
+The last number of the tag is the build number, from 1 to 999. Raise it for every
+upload of the same version, because Google Play takes each `versionCode` only
+once. It has nothing to do with the numbers of the `test-` tags. A tag goes to the **internal** track; run the
+workflow by hand, with a new build number, to choose another. Production goes to 10% of users first unless
 you choose another share. Raise it in Play Console once the release looks healthy.
 
 The `mapping.txt` is uploaded to Play alongside the bundle so crash reports are

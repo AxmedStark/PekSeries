@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run once by the project owner in Google Cloud Shell, never in CI:
 #   bash .github/scripts/setup-qa-build.sh <project-id> <tester email> [more emails]
-# Lets the `qa` tags of this repo send test builds to Firebase App Distribution
+# Lets the `test-` tags of this repo send test builds to Firebase App Distribution
 # without a key, and invites the testers. Safe to run again, also to add testers.
 set -euo pipefail
 
@@ -35,7 +35,7 @@ gcloud iam workload-identity-pools providers describe "$PROVIDER" --project "$PR
   gcloud iam workload-identity-pools providers create-oidc "$PROVIDER" --project "$PROJECT" --location global \
     --workload-identity-pool "$POOL" --issuer-uri https://token.actions.githubusercontent.com \
     --attribute-mapping 'google.subject=assertion.sub,attribute.repository_id=assertion.repository_id' \
-    --attribute-condition "assertion.repository_id == '$REPOSITORY_ID' && assertion.environment == 'qa' && assertion.ref.startsWith('refs/tags/qa-')"
+    --attribute-condition "assertion.repository_id == '$REPOSITORY_ID' && assertion.environment == 'qa' && assertion.ref.startsWith('refs/tags/test-')"
 
 gcloud iam service-accounts add-iam-policy-binding "$ACCOUNT" --project "$PROJECT" \
   --role roles/iam.workloadIdentityUser --quiet > /dev/null \

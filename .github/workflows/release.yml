@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    tags: ['rel-*']
   workflow_dispatch:
     inputs:
       track:
@@ -15,6 +15,9 @@ on:
         description: 'Production only: percent of users who get it first'
         required: true
         default: '10'
+      build:
+        description: 'Build number, higher than the last one of this version (not used on a rel- tag)'
+        required: false
 
 env:
   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
@@ -33,6 +36,7 @@ jobs:
       actions: read
       checks: read
     outputs:
+      build: ${{ steps.check.outputs.build }}
       status: ${{ steps.check.outputs.status }}
       user_fraction: ${{ steps.check.outputs.user_fraction }}
 
@@ -47,6 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TRACK: ${{ inputs.track || 'internal' }}
           ROLLOUT: ${{ inputs.rollout || '10' }}
+          BUILD: ${{ inputs.build }}
         run: bash .github/scripts/check-release.sh
 
   build:
@@ -96,12 +101,13 @@ jobs:
             exit 1
           fi
 
-      # VERSION_BUILD is bumped from the run number so every upload gets a
-      # strictly greater versionCode, which Google Play requires. The three
-      # semantic components stay under human control in version.properties.
+      # The build number is the last part of the tag. Google Play refuses an
+      # upload whose versionCode it has already seen, so each tag needs a new one.
       - name: Stamp build number
+        env:
+          BUILD: ${{ needs.check.outputs.build }}
         run: |
-          sed -i "s/^VERSION_BUILD=.*/VERSION_BUILD=${GITHUB_RUN_NUMBER}/" version.properties
+          sed -i "s/^VERSION_BUILD=.*/VERSION_BUILD=${BUILD}/" version.properties
           cat version.properties
 
       - name: Build signed bundle
