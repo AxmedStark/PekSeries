@@ -40,6 +40,9 @@ androidComponents {
     }
 }
 
+// Gradle makes this one too late for the block below.
+val devDebugImplementation: Configuration by configurations.creating
+
 dependencies {
     implementation(projects.core.data)
     implementation(projects.core.domain)
@@ -54,6 +57,8 @@ dependencies {
     implementation(projects.feature.watchlist)
 
     implementation(projects.platform.ui)
+    // Chucker and the request log. No other build may have them, see TestToolsTest.
+    devDebugImplementation(projects.platform.devtools)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

@@ -55,6 +55,3 @@
 
 # --- Timber ------------------------------------------------------------------
 -dontwarn org.jetbrains.annotations.**
-
-# --- Chucker (release uses the no-op artifact) -------------------------------
--dontwarn com.chuckerteam.chucker.**

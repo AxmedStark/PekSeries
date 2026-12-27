@@ -56,7 +56,7 @@ The `dev` ones have a DEV badge on the icon.
 |---|---|
 | `devDebug` | Day-to-day development. Chucker + verbose logging, `-DEV` version suffix. |
 | `devRelease` | Minified dev build — use this to check R8 has not broken anything. |
-| `prodDebug` | Production config, debuggable. |
+| `prodDebug` | Like the Google Play build, but debuggable. No Chucker and no request log. |
 | `prodRelease` | What ships to Google Play. Minified, shrunk, signed when keys are present. |
 
 A third build type, `benchmark`, is `release` signed with the debug key, so it
