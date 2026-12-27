@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.83] - 2026-12-27
+### Changed
+- **Build Tags:** `test-1.11.83.1` sends `devDebug` and `prodDebug` to the testers, `rel-1.11.83.1` builds the version for Google Play. The last number is the build number and becomes part of the app version. A tag for another version than the one in `version.properties` is refused. The old tags `qa-` and `v` no longer start anything.
+
 ## [1.11.82] - 2026-12-27
 ### Changed
 - **Dev and Prod Side by Side:** The dev build is an app of its own (`az.pekstudios.pekseries.debug`) and no longer replaces the prod build on a phone. Both are in the same Firebase project.

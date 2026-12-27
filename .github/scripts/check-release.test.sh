@@ -39,7 +39,7 @@ run() {
   shift 3
   : > "$WORK/out"
   output="$(env PATH="$WORK/bin:$PATH" GITHUB_REPOSITORY=o/r GITHUB_SHA="$MAIN_SHA" \
-    GITHUB_REF_TYPE=tag GITHUB_REF_NAME=v1.2.3 GITHUB_OUTPUT="$WORK/out" \
+    GITHUB_REF_TYPE=tag GITHUB_REF_NAME=rel-1.2.3.10 GITHUB_OUTPUT="$WORK/out" \
     TRACK=internal ROLLOUT=10 FAKE_CHECKS="$GREEN" FAKE_REVIEWERS=1 "$@" bash "$SCRIPT" 2>&1)"
   code=$?
   output="$output"$'\n'"$(cat "$WORK/out")"
@@ -57,9 +57,12 @@ run 0 'status=inProgress' 'production is a staged rollout' TRACK=production
 run 0 'user_fraction=0.10' 'production starts at the chosen share' TRACK=production
 run 0 'user_fraction=0.05' 'a single-digit share is a fraction of 100' TRACK=production ROLLOUT=5
 run 0 'status=completed' 'production at 100 is a full release' TRACK=production ROLLOUT=100
-run 0 'status=completed' 'a manual run needs no tag' GITHUB_REF_TYPE=branch GITHUB_REF_NAME=main
+run 0 'build=10' 'the build number comes from the tag'
+run 0 'build=12' 'a manual run needs a build number instead of a tag' GITHUB_REF_TYPE=branch GITHUB_REF_NAME=main BUILD=12
+run 1 'from 1 to 999' 'a manual run without a build number is refused' GITHUB_REF_TYPE=branch GITHUB_REF_NAME=main
 run 1 'not on main' 'a commit outside main is refused' GITHUB_SHA="$OTHER_SHA"
-run 1 'does not match' 'a tag for another version is refused' GITHUB_REF_NAME=v1.2.4
+run 1 'does not match' 'a tag for another version is refused' GITHUB_REF_NAME=rel-1.2.4.10
+run 1 'does not match' 'a test tag is refused' GITHUB_REF_NAME=test-1.2.3.10
 run 1 'did not pass' 'a failed check is refused' FAKE_CHECKS="${GREEN/tests=success/tests=failure}"
 run 1 'did not pass' 'a check still running is refused' FAKE_CHECKS="${GREEN/lint=success/lint=}"
 run 1 'did not pass' 'a missing check is refused' FAKE_CHECKS='detekt=success'

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Decides whether this commit may be released, before anything is built.
 # Needs GH_TOKEN with read access to actions and checks, and a full git clone.
-# Writes `status` and `user_fraction` for the Play upload to GITHUB_OUTPUT.
+# Writes `build`, and `status` and `user_fraction` for the Play upload, to GITHUB_OUTPUT.
 set -euo pipefail
 
 REQUIRED_CHECKS=('Build, test and lint' 'Push job tests' 'detekt')
@@ -17,9 +17,12 @@ read_version() {
 
 VERSION="$(read_version MAJOR).$(read_version MINOR).$(read_version PATCH)"
 
-if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
-  fail "Tag $GITHUB_REF_NAME does not match version $VERSION in version.properties."
+# A manual run has no release tag, so its build number is typed in.
+TAG="$GITHUB_REF_NAME"
+if [ "$GITHUB_REF_TYPE" != tag ]; then
+  TAG="rel-$VERSION.${BUILD:-}"
 fi
+BUILD="$(GITHUB_REF_NAME="$TAG" bash "$(dirname "$0")/tag-build.sh" rel)"
 
 grep -qF "## [$VERSION]" CHANGELOG.md || fail "CHANGELOG.md has no entry for $VERSION."
 
@@ -48,7 +51,8 @@ if [ "$TRACK" = production ]; then
 fi
 
 {
+  echo "build=$BUILD"
   echo "status=$STATUS"
   echo "user_fraction=$FRACTION"
 } >> "$GITHUB_OUTPUT"
-echo "Version $VERSION may go to '$TRACK' (status $STATUS${FRACTION:+, share $FRACTION})."
+echo "Version $VERSION, build $BUILD, may go to '$TRACK' (status $STATUS${FRACTION:+, share $FRACTION})."

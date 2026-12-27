@@ -38,11 +38,11 @@ expect() { # <name> <wanted> <got>
 }
 
 notes() {
-  GITHUB_REF_NAME=qa-1.2.3 GITHUB_SHA=0123456789abcdef bash "$SCRIPT" "$@" 2>&1
+  GITHUB_REF_NAME=test-1.2.3.10 GITHUB_SHA=0123456789abcdef bash "$SCRIPT" "$@" 2>&1
 }
 
 expect 'shows the build, the tag and only the changes of this version, as plain text' \
-  'devDebug, tag qa-1.2.3, commit 0123456
+  'devDebug, tag test-1.2.3.10, commit 0123456
 
 Fixed
 - Whole Sign: The icon shows it all.
@@ -52,6 +52,6 @@ Added
 
 sed -i.bak 's/^VERSION_PATCH=.*/VERSION_PATCH=4/' version.properties
 expect 'a version without a changelog entry still goes out' \
-  'prodDebug, tag qa-1.2.3, commit 0123456' "$(notes prodDebug)"
+  'prodDebug, tag test-1.2.3.10, commit 0123456' "$(notes prodDebug)"
 
 exit "$FAILED"
