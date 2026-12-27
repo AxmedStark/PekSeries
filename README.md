@@ -331,3 +331,7 @@ compare them with the pictures in `src/test/pictures` of the module. If one
 fails, the old and new look are side by side in its `build/outputs/roborazzi`
 (on CI: in the `test-reports` artifact). If the change is wanted, save the new
 pictures with `./gradlew recordRoborazziDebug` and commit them.
+
+## License
+
+All rights reserved. The code is public to read, not to reuse: see [LICENSE](LICENSE).

@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.84] - 2026-12-27
+### Changed
+- **License:** All rights reserved instead of Apache 2.0. The code stays public to read, but may not be reused without permission. Versions up to 1.11.83 stay under Apache 2.0.
+
 ## [1.11.83] - 2026-12-27
 ### Changed
 - **Build Tags:** `test-1.11.83.1` sends `devDebug` and `prodDebug` to the testers, `rel-1.11.83.1` builds the version for Google Play. The last number is the build number and becomes part of the app version. A tag for another version than the one in `version.properties` is refused. The old tags `qa-` and `v` no longer start anything.
