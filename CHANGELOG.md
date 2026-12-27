@@ -5,6 +5,11 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.81] - 2026-12-27
+### Changed
+- **Test Tools Only for Development:** Chucker and the log of all requests are only in `devDebug`. Before, `prodDebug` had them too. It now behaves like the version for Google Play.
+- **Android 37.2:** The app is built with the Android SDK 37.2 instead of 37.1. Which phones can install it stays the same.
+
 ## [1.11.80] - 2026-12-27
 ### Changed
 - **Name of the Dev Build:** The dev builds are called "PekSeries" again. The DEV badge on the icon stays.
