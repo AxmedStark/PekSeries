@@ -62,14 +62,14 @@ The `dev` ones have a DEV badge on the icon.
 A third build type, `benchmark`, is `release` signed with the debug key, so it
 installs on any phone. It exists for the [startup benchmark](#startup-benchmark).
 
-By default `dev` shares its applicationId with `prod`, because the Firebase
-project has only one Android client registered. To install both side by side,
-register `az.pekstudios.pekseries.debug` in the Firebase console, re-download
-`google-services.json`, then set in `gradle.properties`:
+`dev` has its own application id, `az.pekstudios.pekseries.debug`, so it installs
+next to a `prod` build. Both are Android apps in the same Firebase project and
+have to be in `google-services.json`. If the build says "No matching client
+found", download the file again. `prodDebug` and the version from Google Play have
+the same id but different keys, so one has to be removed before the other installs.
 
-```properties
-pek.devSeparateApplicationId=true
-```
+They also share the database: with the same account, both show the same shows and
+both get the notifications.
 
 ## Versioning
 
@@ -170,12 +170,12 @@ About ten minutes later the testers get `devDebug` and `prodDebug` in Firebase A
 Tester, with the tag and the changes of this version. For the next build of the
 same version add a number: `qa-1.11.79-2`. A `qa-` tag never reaches Google Play.
 
-Both builds have the same application id, so the second one replaces the first on
-a phone. The DEV badge on the icon shows which one it is.
+Both can be installed at the same time. The one with the DEV badge on the icon is
+`devDebug`, which also has Chucker.
 
 Set up once:
 
-1. Firebase console → App Distribution → **Get started**.
+1. Firebase console → App Distribution → **Get started**, once for each of the two Android apps (choose the app at the top).
 2. In Google Cloud Shell, in a clone of this repo. Run it again to add testers:
 
 ```bash

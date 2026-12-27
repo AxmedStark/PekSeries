@@ -88,8 +88,10 @@ jobs:
       - name: Send both builds to the testers
         run: |
           set -euo pipefail
-          APP_ID="$(jq -er '.client[].client_info | select(.android_client_info.package_name == "az.pekstudios.pekseries") | .mobilesdk_app_id' app/google-services.json)"
           for flavor in dev prod; do
+            PACKAGE=az.pekstudios.pekseries
+            if [ "$flavor" = dev ]; then PACKAGE+=.debug; fi
+            APP_ID="$(jq -er --arg package "$PACKAGE" '.client[].client_info | select(.android_client_info.package_name == $package) | .mobilesdk_app_id' app/google-services.json)"
             bash .github/scripts/qa-notes.sh "${flavor}Debug" > "$RUNNER_TEMP/notes.txt"
             firebase appdistribution:distribute "app/build/outputs/apk/$flavor/debug/app-$flavor-debug.apk" \
               --app "$APP_ID" --groups qa --release-notes-file "$RUNNER_TEMP/notes.txt" 2>&1 |

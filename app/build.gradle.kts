@@ -33,8 +33,8 @@ android {
 }
 
 androidComponents {
-    // Only the build for Google Play. The others have the same application id, so
-    // Firebase could not tell their events from the real ones.
+    // Only the build for Google Play. prodDebug has the same application id, so
+    // Firebase could not tell its events from the real ones.
     onVariants(selector().withName("prodRelease")) { variant ->
         variant.manifestPlaceholders.put("sendsAnalytics", "true")
     }

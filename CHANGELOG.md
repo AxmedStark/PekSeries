@@ -5,6 +5,10 @@ All notable changes to the PekSeries project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.82] - 2026-12-27
+### Changed
+- **Dev and Prod Side by Side:** The dev build is an app of its own (`az.pekstudios.pekseries.debug`) and no longer replaces the prod build on a phone. Both are in the same Firebase project.
+
 ## [1.11.81] - 2026-12-27
 ### Changed
 - **Test Tools Only for Development:** Chucker and the log of all requests are only in `devDebug`. Before, `prodDebug` had them too. It now behaves like the version for Google Play.
